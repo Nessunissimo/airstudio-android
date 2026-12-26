@@ -1,0 +1,43 @@
+name: Bug report
+description: Something broke in the Android wrapper
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Headphone model (shortened name as shown in the app)
+      placeholder: "Max V3 TB"
+    validations:
+      required: true
+  - type: input
+    id: chip
+    attributes:
+      label: Chip, if known
+      placeholder: "AB1562AE"
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      placeholder: "0.1.0-airstudio1"
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: "vivo X300 Pro, Android 16"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Exact error text helps. Do NOT include serial numbers or Bluetooth MAC addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Pair in Android Bluetooth settings  2. Open app  3. ..."
