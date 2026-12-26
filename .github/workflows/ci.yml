@@ -24,6 +24,6 @@ jobs:
           bad=$(find . -path ./.git -prune -o -type f \( -name '*.bin' -o -name '*.up' -o -name '*.keystore' -o -name '*.jks' -o -name '*.apk' \) -print)
           test -z "$bad" || { echo "Forbidden files:"; echo "$bad"; exit 1; }
       - name: Build unsigned-debug APK (no release signing, no secrets)
-        run: ./scripts/build.sh "$RUNNER_TEMP/ci-test.apk"
+        run: bash ./scripts/build.sh "$RUNNER_TEMP/ci-test.apk"
         env:
           ANDROID_SDK: ${{ env.ANDROID_HOME }}
