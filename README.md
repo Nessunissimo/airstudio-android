@@ -70,8 +70,8 @@ Requirements: Node.js 22 or 24+, Python 3 with Pillow, ffmpeg, a JDK and the
 Android SDK (build-tools + a platform).
 
 ```bash
-./scripts/build.sh                 # -> dist-test/airstudio-android.apk
-./scripts/build.sh /path/to.apk    # custom output
+bash ./scripts/build.sh                 # -> dist-test/airstudio-android.apk
+bash ./scripts/build.sh /path/to.apk    # custom output
 ```
 
 The script clones upstream Studio at a pinned commit, applies the
