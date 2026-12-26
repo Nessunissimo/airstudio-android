@@ -1,0 +1,254 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 4325a1f..c61aebd 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -582,13 +582,12 @@ function Shell() {
+           </div>
+         </div>
+       </footer>
+-      {!start && (
+-        <>
+-          {/* Room for the phone tab bar under the footer. */}
+-          <div aria-hidden="true" className="h-[calc(64px+env(safe-area-inset-bottom))] lg:hidden" />
+-          <MobileTabBar />
+-        </>
+-      )}
++      <>
++        {/* Room for the phone tab bar under the footer. Local APK: always show it,
++            including the start screen, so page selection never disappears. */}
++        <div aria-hidden="true" className="h-[calc(84px+env(safe-area-inset-bottom))] lg:hidden" />
++        <MobileTabBar />
++      </>
+       <LazyDialog open={modelsOpen} onClose={() => setModelsOpen(false)}>
+         <ModelsDrawer />
+       </LazyDialog>
+diff --git a/src/components/ConnectPanel.tsx b/src/components/ConnectPanel.tsx
+index d6d0bd2..537346d 100644
+--- a/src/components/ConnectPanel.tsx
++++ b/src/components/ConnectPanel.tsx
+@@ -1,11 +1,15 @@
+ import {
++  AudioLines,
+   Bluetooth,
++  Boxes,
++  ChevronRight,
+   ChevronDown,
+   CircleHelp,
+   Cpu,
+   HardDriveDownload,
+   Headphones,
+   Laptop,
++  SlidersHorizontal,
+   Smartphone,
+   type LucideIcon,
+ } from "lucide-react";
+@@ -304,6 +308,42 @@ function useLostPair(busy: boolean): KnownEarbuds | null {
+   return lost.current;
+ }
+ 
++/** Local APK home: the four things people come for, one tap away. */
++function QuickCards() {
++  const { setTab, setModelsOpen, session } = useSession();
++  const { t } = useI18n();
++  const cards: Array<{
++    icon: LucideIcon;
++    title: MessageKey;
++    body: MessageKey;
++    tone: string;
++    needs?: boolean;
++    go(): void;
++  }> = [
++    { icon: AudioLines, title: "tabs.sound", body: "connect.quickEq", tone: "teal", go: () => setTab("eq") },
++    { icon: SlidersHorizontal, title: "tabs.controls", body: "connect.quickControls", tone: "coral", needs: true, go: () => setTab("controls") },
++    { icon: HardDriveDownload, title: "tabs.firmware", body: "connect.quickFirmware", tone: "violet", go: () => setTab("firmware") },
++    { icon: Boxes, title: "header.compatibleModels", body: "connect.quickModels", tone: "amber", go: () => setModelsOpen(true) },
++  ];
++  return (
++    <section className="studio-quick" aria-labelledby="quick-heading">
++      <h2 id="quick-heading">{t("connect.quickTitle")}</h2>
++      <div className="studio-quick-grid">
++        {cards.map(({ icon: Icon, title, body, tone, needs, go }) => (
++          <button key={title + tone} type="button" className="studio-quick-card" data-tone={tone} onClick={go}>
++            <span className="studio-quick-icon"><Icon size={20} aria-hidden="true" /></span>
++            <span className="studio-quick-text">
++              <strong>{t(title)}</strong>
++              <small>{needs && !session ? t("connect.quickNeedsDevice") : t(body)}</small>
++            </span>
++            <ChevronRight size={17} className="studio-quick-arrow" aria-hidden="true" />
++          </button>
++        ))}
++      </div>
++    </section>
++  );
++}
++
+ export function ConnectPanel() {
+   const {
+     bleSupport,
+@@ -351,7 +391,10 @@ export function ConnectPanel() {
+             </div>
+           ) : (
+             <>
+-              <MakersPill />
++              <div className="studio-hero-meta">
++                <MakersPill />
++                <span className="studio-status-chip"><span className="studio-status-dot" />{t("connect.notConnected")}</span>
++              </div>
+ 
+               <h1 id="studio-headline">
+                 {t("connect.headlineTop")}
+@@ -411,6 +454,8 @@ export function ConnectPanel() {
+             )}
+           </div>
+ 
++          {!lost && <QuickCards />}
++
+           {busy && <Progress />}
+ 
+           {known && !busy && !reconnecting && (
+diff --git a/src/firmware/BuildList.tsx b/src/firmware/BuildList.tsx
+index bf6a089..d26525a 100644
+--- a/src/firmware/BuildList.tsx
++++ b/src/firmware/BuildList.tsx
+@@ -37,7 +37,7 @@ function BuildRow({
+   const { code } = splitVersion(build.version);
+   const older = olderBase(reported, build.version);
+   return (
+-    <li className="px-4 py-3.5">
++    <li className="fw-row px-4 py-3.5">
+       <div className="flex items-start gap-3">
+         <button
+           type="button"
+@@ -47,22 +47,22 @@ function BuildRow({
+           className="min-h-11 min-w-0 flex-1 cursor-pointer text-start"
+         >
+           <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+-            <span className="font-mono text-[15px] leading-tight font-medium text-ink">{name}</span>
++            <span className="fw-name font-mono text-[15px] leading-tight font-medium text-ink">{name}</span>
+             {installed && <span className="badge badge-ok">{t("fw.build.installed")}</span>}
+             {build.experimental && <span className="badge badge-warn">{t("firmware.badgeBeta")}</span>}
+           </span>
+-          {model && <span className="mt-1 block text-[13px] leading-snug font-medium text-ink">{model}</span>}
++          {model && <span className="fw-model mt-1 block text-[13px] leading-snug font-medium text-ink">{model}</span>}
+           {code !== name && (
+-            <span className="mt-1 block font-mono text-[12px] leading-snug [overflow-wrap:anywhere] text-ink-3">{code}</span>
++            <span className="fw-code mt-1 block font-mono text-[12px] leading-snug [overflow-wrap:anywhere] text-ink-3">{code}</span>
+           )}
+-          <span id={aboutId} className="mt-1.5 block text-[13px] leading-snug text-ink-2">
++          <span id={aboutId} className="fw-about mt-1.5 block text-[13px] leading-snug text-ink-2">
+             {build.benefits?.slice(0, 2).map((b) => (
+               <span key={b} className="block">
+                 {t(BENEFIT_TEXT[b])}
+               </span>
+             ))}
+           </span>
+-          <span className="mt-2 inline-flex items-center gap-1 text-[13px] font-medium text-teal">
++          <span className="fw-details-btn mt-2 inline-flex items-center gap-1 text-[13px] font-medium text-teal">
+             {t("fw.build.details")}
+             <ChevronDown size={14} aria-hidden className={cx("transition-transform", open && "rotate-180")} />
+           </span>
+@@ -113,8 +113,8 @@ export function BuildList({
+     <div className="grid gap-5">
+       {groupBuilds(builds, !anyModel).map((group) => (
+         <section key={group.key}>
+-          <h2 className="mb-2 px-1 text-[14px] font-medium text-ink-2">{t(group.label)}</h2>
+-          <ul className={cx("card list-card divide-y divide-line overflow-hidden", group.key === "tester" && "!border-warn/30")}>
++          <h2 className="fw-group-title mb-2 px-1 text-[14px] font-medium text-ink-2">{t(group.label)}</h2>
++          <ul className={cx("card list-card fw-build-list divide-y divide-line overflow-hidden", group.key === "tester" && "!border-warn/30")}>
+             {group.items.map((build) => (
+               <BuildRow
+                 key={build.id}
+diff --git a/src/firmware/ModelPicker.tsx b/src/firmware/ModelPicker.tsx
+index 659835a..f31cd98 100644
+--- a/src/firmware/ModelPicker.tsx
++++ b/src/firmware/ModelPicker.tsx
+@@ -23,7 +23,7 @@ export function ModelPicker({ onPick, onFile }: { onPick: (modelId: string) => v
+         {t("fw.models.title")}
+       </h1>
+       <p className="mt-1.5 max-w-[62ch] text-[14px] leading-relaxed text-ink-2">{t("fw.models.body")}</p>
+-      <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
++      <ul className="fw-model-rail mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
+         {MODELS.map((m) => (
+           <li key={m.id}>
+             <button
+diff --git a/src/i18n/en.ts b/src/i18n/en.ts
+index da71376..064f284 100644
+--- a/src/i18n/en.ts
++++ b/src/i18n/en.ts
+@@ -101,6 +101,13 @@ export const EN = {
+     "Bring back the iPhone popup, tune the sound, change what presses do and update your replica AirPods.",
+   "connect.connectEarbuds": "Connect earbuds",
+   "connect.browseFirmware": "Browse firmware",
++  "connect.quickTitle": "What do you want to do?",
++  "connect.quickEq": "10-band EQ and sound",
++  "connect.quickControls": "ANC, gestures and controls",
++  "connect.quickFirmware": "Updates and restore",
++  "connect.quickModels": "What works with yours",
++  "connect.quickNeedsDevice": "After connecting",
++  "connect.notConnected": "Not connected",
+   "connect.readyInBrowser": "Ready in this browser. Nothing to install.",
+   "connect.readyInBleBrowser":
+     "TigerBuilder earbuds can connect here. Huilian earbuds have not been tested this way yet. HR and Bluetrum earbuds need Chrome or Edge on a computer or an Android phone.",
+diff --git a/src/i18n/it.ts b/src/i18n/it.ts
+index 383ce7a..845ffc5 100644
+--- a/src/i18n/it.ts
++++ b/src/i18n/it.ts
+@@ -71,12 +71,19 @@ export const IT: Dictionary = {
+   "footer.version": "Versione {version}",
+   "connect.supportedChipsetsAria": "Chip supportati",
+   "connect.supports": "Supporta",
+-  "connect.headlineTop": "I tuoi AirReps,",
+-  "connect.headlineAccent": "sbloccati del tutto.",
++  "connect.headlineTop": "Le tue cuffie,",
++  "connect.headlineAccent": "come vuoi tu.",
+   "connect.subtitle":
+-    "Fai tornare il popup dell’iPhone, regola il suono, cambia cosa fanno le pressioni e aggiorna le tue repliche di AirPods.",
++    "Connetti le Max, regola EQ e ANC, cambia i comandi e aggiorna il firmware. Tutto da qui.",
+   "connect.connectEarbuds": "Connetti auricolari",
+   "connect.browseFirmware": "Sfoglia firmware",
++  "connect.quickTitle": "Cosa vuoi fare?",
++  "connect.quickEq": "EQ a 10 bande e suono",
++  "connect.quickControls": "ANC, gesti e comandi",
++  "connect.quickFirmware": "Aggiornamenti e ripristino",
++  "connect.quickModels": "Cosa funziona con le tue",
++  "connect.quickNeedsDevice": "Dopo la connessione",
++  "connect.notConnected": "Non connesso",
+   "connect.readyInBrowser": "Funziona in questo browser. Niente da installare.",
+   "connect.readyInBleBrowser":
+     "Qui possono connettersi gli auricolari TigerBuilder. Gli auricolari Huilian non sono ancora stati provati in questo modo. Per gli auricolari HR e Bluetrum serve Chrome o Edge su un computer o su un telefono Android.",
+@@ -91,7 +98,7 @@ export const IT: Dictionary = {
+   "connect.copyCmd": "Copia comando",
+   "connect.chooseBridgeTitle": "Quali auricolari vuoi connettere?",
+   "connect.beforeYouConnect": "Prima della connessione",
+-  "connect.cantFindBuds": "Non trovi i tuoi auricolari?",
++  "connect.cantFindBuds": "Non trovi le tue cuffie?",
+   "connect.helpBody":
+     "Studio riconosce da solo quale chip hanno i tuoi auricolari. Da qui puoi connetterli in questi modi:",
+   "connect.helpMac":
+@@ -253,7 +260,7 @@ export const IT: Dictionary = {
+   "guide.iosNothingFoundSummary":
+     "Bluefy non ha trovato i tuoi auricolari. Il fatto che siano connessi all’iPhone non aiuta: Bluefy deve trovarli da solo. Di solito gli auricolari compaiono solo mentre sono nella custodia aperta e per poco tempo dopo che li hai tolti.",
+   "connect.iosPrepTitle": "Prima della connessione su iPhone o iPad",
+-  "connect.findBuds": "Trova i miei auricolari",
++  "connect.findBuds": "Trova le mie cuffie",
+   "connect.filteredHint": "L’elenco mostra solo i dispositivi che sembrano auricolari.",
+   "connect.showAllDevices": "Mostra tutti i dispositivi",
+   "connect.filteredMissed":
+diff --git a/src/i18n/zh.ts b/src/i18n/zh.ts
+index df73779..c6d8759 100644
+--- a/src/i18n/zh.ts
++++ b/src/i18n/zh.ts
+@@ -100,6 +100,13 @@ export const ZH: Record<MessageKey, string> = {
+   "connect.subtitle": "恢复 iPhone 弹窗、调节声音、更改按压操作，并更新你的 AirPods 复刻耳机。",
+   "connect.connectEarbuds": "连接耳机",
+   "connect.browseFirmware": "浏览固件",
++  "connect.quickTitle": "What do you want to do?",
++  "connect.quickEq": "10-band EQ and sound",
++  "connect.quickControls": "ANC, gestures and controls",
++  "connect.quickFirmware": "Updates and restore",
++  "connect.quickModels": "What works with yours",
++  "connect.quickNeedsDevice": "After connecting",
++  "connect.notConnected": "Not connected",
+   "connect.readyInBrowser": "当前浏览器可以使用，无需安装任何软件。",
+   "connect.readyInBleBrowser":
+     "在这里可以连接悦虎耳机。慧联耳机还没有用这种方式测试过。洛达 HR 和中科蓝讯耳机需要使用电脑或安卓手机上的 Chrome 或 Edge。",
