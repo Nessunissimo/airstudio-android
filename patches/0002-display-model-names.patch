@@ -1,0 +1,235 @@
+diff --git a/src/components/ModelsDrawer.tsx b/src/components/ModelsDrawer.tsx
+index 6dfef99..90d5a6b 100644
+--- a/src/components/ModelsDrawer.tsx
++++ b/src/components/ModelsDrawer.tsx
+@@ -4,6 +4,7 @@ import { SUPPORTED_MODELS, type AirRepsModelSpec, type ChipsetFamily } from "../
+ import { Drawer } from "./ui";
+ import { CHIP_THEME, ChipBadge, ChipLogo, ModelIcon } from "./Chipset";
+ import { describeSession } from "../deviceView";
++import { displayModelName } from "../displayModelName";
+ import { cx } from "../util";
+ import { useI18n, type MessageKey } from "../i18n";
+ import { useTechNames } from "../techNames";
+@@ -78,7 +79,7 @@ export function ModelsDrawer() {
+                         <ModelIcon glyph={m.iconSvg} family={m.chipset} size={48} logo dim={m.status === "planned"} />
+                         <div className="min-w-0 flex-1">
+                           <div className="flex flex-wrap items-center gap-2">
+-                            <h4 className="text-[14.5px] font-semibold">{m.name}</h4>
++                            <h4 className="text-[14.5px] font-semibold">{displayModelName(m.name)}</h4>
+                             <span className={cx("badge", st.cls)}>{t(st.labelKey)}</span>
+                             {isCurrent && <span className={cx("badge", theme.badge)}>{t("header.connected")}</span>}
+                           </div>
+diff --git a/src/device/modelLabel.ts b/src/device/modelLabel.ts
+index a082edf..bae585e 100644
+--- a/src/device/modelLabel.ts
++++ b/src/device/modelLabel.ts
+@@ -1,3 +1,4 @@
++import { displayModelName } from "../displayModelName";
+ import type { DeviceView } from "../deviceView";
+ import type { I18nContextValue, MessageKey } from "../i18n";
+ 
+@@ -13,5 +14,5 @@ export const isUnknownModel = (view: Pick<DeviceView, "modelName">): boolean =>
+ 
+ /** The full model name, or a neutral one in the owner's language. */
+ export function modelLabel(view: Pick<DeviceView, "chipset" | "modelName">, t: I18nContextValue["t"]): string {
+-  return isUnknownModel(view) ? t(UNKNOWN[view.chipset]) : view.modelName;
++  return isUnknownModel(view) ? t(UNKNOWN[view.chipset]) : displayModelName(view.modelName);
+ }
+diff --git a/src/displayModelName.test.ts b/src/displayModelName.test.ts
+new file mode 100644
+index 0000000..98520ba
+--- /dev/null
++++ b/src/displayModelName.test.ts
+@@ -0,0 +1,17 @@
++import { describe, expect, it } from "vitest";
++import { displayModelName } from "./displayModelName";
++
++describe("displayModelName", () => {
++  it("drops the trademark prefix from catalog model names", () => {
++    expect(displayModelName("AirPods Max V3 TB")).toBe("Max V3 TB");
++    expect(displayModelName("AirPods Max V3 / V2 TB")).toBe("Max V3 / V2 TB");
++    expect(displayModelName("AirPods Pro 3 V7 TB")).toBe("Pro 3 V7 TB");
++    expect(displayModelName("AirPods Pro 2 USB-C (Bluetrum)")).toBe("Pro 2 USB-C (Bluetrum)");
++    expect(displayModelName("AirPods 4 V3 TB")).toBe("Model 4 V3 TB");
++    expect(displayModelName("AirPods 3 V1E TB")).toBe("Model 3 V1E TB");
++  });
++  it("leaves other names untouched", () => {
++    expect(displayModelName("Bluetrum earbuds")).toBe("Bluetrum earbuds");
++    expect(displayModelName("Kitchen buds")).toBe("Kitchen buds");
++  });
++});
+diff --git a/src/displayModelName.ts b/src/displayModelName.ts
+new file mode 100644
+index 0000000..144269b
+--- /dev/null
++++ b/src/displayModelName.ts
+@@ -0,0 +1,12 @@
++/**
++ * Model name as shown in this unofficial build: the trademark prefix is
++ * dropped ("AirPods Max V3 TB" -> "Max V3 TB", "AirPods 4 V3 TB" ->
++ * "Model 4 V3 TB"). Display only: internal model names, keys, firmware
++ * mapping and detection keep using the upstream catalog names unchanged.
++ */
++export function displayModelName(name: string): string {
++  const m = /^AirPods\s+(.*)$/.exec(name.trim());
++  if (!m) return name;
++  const rest = m[1];
++  return /^\d/.test(rest) ? `Model ${rest}` : rest;
++}
+diff --git a/src/firmware/ModelPicker.tsx b/src/firmware/ModelPicker.tsx
+index f31cd98..db8944f 100644
+--- a/src/firmware/ModelPicker.tsx
++++ b/src/firmware/ModelPicker.tsx
+@@ -3,6 +3,7 @@ import { useId, useState } from "react";
+ import { ModelIcon } from "../components/Chipset";
+ import { Button } from "../components/ui";
+ import { useI18n } from "../i18n";
++import { displayModelName } from "../displayModelName";
+ import { SUPPORTED_MODELS } from "../lib/models";
+ import { useSession } from "../session";
+ import { cx } from "../util";
+@@ -32,7 +33,7 @@ export function ModelPicker({ onPick, onFile }: { onPick: (modelId: string) => v
+               className="card flex h-full w-full cursor-pointer items-center gap-3.5 p-3.5 text-start transition-colors hover:border-line-strong"
+             >
+               <ModelIcon glyph={m.iconSvg} family={m.chipset} size={52} logo />
+-              <span className="min-w-0 flex-1 text-[15px] leading-tight font-medium text-ink">{m.name}</span>
++              <span className="min-w-0 flex-1 text-[15px] leading-tight font-medium text-ink">{displayModelName(m.name)}</span>
+               <ChevronRight size={16} aria-hidden className="flex-none text-ink-3 rtl:rotate-180" />
+             </button>
+           </li>
+diff --git a/src/firmware/builds.ts b/src/firmware/builds.ts
+index 802df81..45a1648 100644
+--- a/src/firmware/builds.ts
++++ b/src/firmware/builds.ts
+@@ -1,3 +1,4 @@
++import { displayModelName } from "../displayModelName";
+ import type { MessageKey } from "../i18n/en";
+ import {
+   COMMUNITY_FIRMWARES,
+@@ -20,7 +21,8 @@ export function modelOf(id: string): AirRepsModelSpec | null {
+ }
+ 
+ export function modelName(id: string): string {
+-  return modelOf(id)?.name ?? id;
++  const name = modelOf(id)?.name;
++  return name ? displayModelName(name) : id;
+ }
+ 
+ /** "V310.1.865.10.ULTRA (Popup + Hi-Fi Chimes)" → code + friendly subtitle. */
+diff --git a/src/help/CheckPage.tsx b/src/help/CheckPage.tsx
+index 55c45d9..145d0bb 100644
+--- a/src/help/CheckPage.tsx
++++ b/src/help/CheckPage.tsx
+@@ -3,6 +3,7 @@ import { Bluetooth } from "lucide-react";
+ import { ModelIcon } from "../components/Chipset";
+ import { Button, Card, ListCard, ListRow, Subpage } from "../components/ui";
+ import { useI18n, type MessageKey } from "../i18n";
++import { displayModelName } from "../displayModelName";
+ import { SUPPORTED_MODELS, type AirRepsModelSpec } from "../lib/models";
+ import { isIosHost, useSession } from "../session";
+ import { cx } from "../util";
+@@ -33,7 +34,7 @@ function ModelList({ picked, onPick }: { picked: Subject | null; onPick: (s: Sub
+                   <span className="flex items-center gap-3">
+                     <ModelIcon glyph={m.iconSvg} family={m.chipset} size={34} />
+                     <span className="min-w-0">
+-                      <span className="block">{m.name}</span>
++                      <span className="block">{displayModelName(m.name)}</span>
+                       <span className="mt-1 block text-[13px] font-normal text-ink-3">{makerName(t, m.chipset)}</span>
+                     </span>
+                   </span>
+diff --git a/src/help/parts.tsx b/src/help/parts.tsx
+index e4bbdc3..494927c 100644
+--- a/src/help/parts.tsx
++++ b/src/help/parts.tsx
+@@ -6,6 +6,7 @@ import { Button } from "../components/ui";
+ import { useI18n, type I18nContextValue, type MessageKey } from "../i18n";
+ import type { ChipsetFamily } from "../lib/models";
+ import { openReport } from "../report/store";
++import { displayModelName } from "../displayModelName";
+ import { useSession } from "../session";
+ import { cx } from "../util";
+ import type { Place, TabId } from "../navigation";
+@@ -19,7 +20,9 @@ import { numberOf, subjectToken, type Subject } from "./subject";
+ /** The model, or both when the number fits two, or the honest "not known". */
+ function subjectName(t: I18nContextValue["t"], { models, name }: Subject): string {
+   if (models.length === 0) return name ?? t("help.which.unknownModel");
+-  return models.length === 1 ? models[0].name : t("help.which.either", { a: models[0].name, b: models[1].name });
++  return models.length === 1
++    ? displayModelName(models[0].name)
++    : t("help.which.either", { a: displayModelName(models[0].name), b: displayModelName(models[1].name) });
+ }
+ 
+ /** Picture, name and number of the earbuds an answer is about. */
+diff --git a/src/home/PairArt.tsx b/src/home/PairArt.tsx
+index 8548e92..9abacdd 100644
+--- a/src/home/PairArt.tsx
++++ b/src/home/PairArt.tsx
+@@ -1,5 +1,6 @@
+ import { Zap } from "lucide-react";
+ import type { DeviceView } from "../deviceView";
++import { displayModelName } from "../displayModelName";
+ import { cx } from "../util";
+ import type { BatteryPart, Together } from "./pair";
+ 
+@@ -21,13 +22,13 @@ export function PairArt({
+ }) {
+   if (view.singleUnit) {
+     return (
+-      <div className="pair-art" role="img" aria-label={view.modelName}>
++      <div className="pair-art" role="img" aria-label={displayModelName(view.modelName)}>
+         <span className="pair-whole" style={{ backgroundImage: `url("${view.image}")` }} />
+       </div>
+     );
+   }
+   return (
+-    <div className="pair-art" role="img" aria-label={view.modelName} data-arriving={arriving || undefined}>
++    <div className="pair-art" role="img" aria-label={displayModelName(view.modelName)} data-arriving={arriving || undefined}>
+       {(["left", "right"] as const).map((side) => {
+         const missing = together === side;
+         const charging = !missing && parts.some((p) => p.id === side && p.charging === true);
+diff --git a/src/i18n/en.ts b/src/i18n/en.ts
+index 064f284..d6c3d52 100644
+--- a/src/i18n/en.ts
++++ b/src/i18n/en.ts
+@@ -98,7 +98,7 @@ export const EN = {
+   "connect.headlineTop": "Your AirReps,",
+   "connect.headlineAccent": "fully unlocked.",
+   "connect.subtitle":
+-    "Bring back the iPhone popup, tune the sound, change what presses do and update your replica AirPods.",
++    "Bring back the iPhone popup, tune the sound, change what presses do and update your replica earbuds.",
+   "connect.connectEarbuds": "Connect earbuds",
+   "connect.browseFirmware": "Browse firmware",
+   "connect.quickTitle": "What do you want to do?",
+diff --git a/src/productName.ts b/src/productName.ts
+index 8b4921e..97fa6ba 100644
+--- a/src/productName.ts
++++ b/src/productName.ts
+@@ -1,3 +1,4 @@
++import { displayModelName } from "./displayModelName";
+ import { modelLabel } from "./device/modelLabel";
+ import type { DeviceView } from "./deviceView";
+ import type { I18nContextValue, MessageKey } from "./i18n";
+@@ -11,9 +12,9 @@ const MAKERS: Record<string, MessageKey> = {
+ };
+ const MAKER = /\b(TB|Huilian|HR|Bluetrum)\b/;
+ 
+-/** "AirPods Pro 3 V7 TB" as a title and a line under it: "AirPods Pro 3", "V7 TigerBuilder". */
++/** "Pro 3 V7 TB" as a title and a line under it: "Pro 3", "V7 TigerBuilder". */
+ export function splitModelName(name: string, t: I18nContextValue["t"]): { title: string; detail: string } {
+-  const m = /^(AirPods(?: Pro(?: \d)?| Max| \d)?)(?=\s|$)\s*(.*)$/.exec(name);
++  const m = /^((?:Pro(?: \d)?|Max|Model \d))(?=\s|$)\s*(.*)$/.exec(displayModelName(name));
+   if (!m) return { title: name, detail: "" };
+   const detail = m[2].replace(/[()]/g, "").replace(MAKER, (maker) => t(MAKERS[maker])).trim();
+   return { title: m[1], detail };
+@@ -21,9 +22,10 @@ export function splitModelName(name: string, t: I18nContextValue["t"]): { title:
+ 
+ /** A model's name in full, for a list to choose from. Sellers write it in English, so the maker comes on top. */
+ export function modelChoice(name: string, t: I18nContextValue["t"]): string {
++  const shown = displayModelName(name);
+   const maker = MAKER.exec(name);
+   const own = maker && t(MAKERS[maker[0]]);
+-  return own && !name.includes(own) ? `${name} · ${own}` : name;
++  return own && !shown.includes(own) ? `${shown} · ${own}` : shown;
+ }
+ 
+ /** The name to show for the connected pair. A pair Studio doesn't know gets no model's name. */
