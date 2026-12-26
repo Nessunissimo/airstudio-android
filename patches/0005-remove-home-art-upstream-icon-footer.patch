@@ -1,0 +1,258 @@
+diff --git a/src/brand.ts b/src/brand.ts
+index e1c7390..8d90b32 100644
+--- a/src/brand.ts
++++ b/src/brand.ts
+@@ -13,6 +13,8 @@ import logoNoBars from "./platform/brand/logo-256-no-bars.webp";
+ 
+ /** For the header: sharp up to 42 px on a 3x screen. */
+ export const LOGO_128 = logo128;
++/** Upstream 512 px icon, used in the AirStudio header for a sharp render. */
++export const LOGO_512 = "./studio-icon-512.png";
+ /** For drawings that are saved or shared as a picture. */
+ export const LOGO_256 = logo256;
+ /** The logo with the five bars painted out; BrandMark draws the bars live. */
+diff --git a/src/components/BrandMark.tsx b/src/components/BrandMark.tsx
+index fec6e13..f0da103 100644
+--- a/src/components/BrandMark.tsx
++++ b/src/components/BrandMark.tsx
+@@ -1,5 +1,5 @@
+ import { useEffect, useRef } from "react";
+-import { LOGO_128, LOGO_BARS, LOGO_BG } from "../brand";
++import { LOGO_512, LOGO_BARS, LOGO_BG } from "../brand";
+ import { cx } from "../util";
+ 
+ /**
+@@ -209,7 +209,7 @@ export function BrandMark({
+       {/* The untouched logo, on top whenever the bars are at rest. */}
+       <img
+         ref={stillRef}
+-        src={LOGO_128}
++        src={LOGO_512}
+         alt=""
+         width={size}
+         height={size}
+diff --git a/src/components/ConnectPanel.tsx b/src/components/ConnectPanel.tsx
+index 537346d..3c3f8b0 100644
+--- a/src/components/ConnectPanel.tsx
++++ b/src/components/ConnectPanel.tsx
+@@ -40,39 +40,6 @@ import { IosConnectChecklist } from "./IosConnectChecklist";
+ import { Button } from "./ui";
+ import "./ConnectPanel.css";
+ 
+-// Subtle contour wave echoing the dual teal/coral rim lighting on the hardware.
+-function StudioBackdrop() {
+-  return (
+-    <svg
+-      aria-hidden="true"
+-      className="studio-wave"
+-      viewBox="0 0 920 560"
+-      fill="none"
+-    >
+-      <defs>
+-        <linearGradient id="studio-spectrum" x1="0" y1="0" x2="1" y2="0">
+-          <stop stopColor="#5ca9be" stopOpacity="0" />
+-          <stop offset=".24" stopColor="#5ca9be" stopOpacity=".85" />
+-          <stop offset=".52" stopColor="#9e92b8" stopOpacity=".65" />
+-          <stop offset=".76" stopColor="#ec645d" stopOpacity=".85" />
+-          <stop offset="1" stopColor="#ec645d" stopOpacity="0" />
+-        </linearGradient>
+-      </defs>
+-      <g stroke="url(#studio-spectrum)" strokeWidth="1">
+-        {Array.from({ length: 18 }, (_, i) => {
+-          const y = (i - 8.5) * 1.4;
+-          return (
+-            <path
+-              key={i}
+-              d={`M0 ${310 + y} C175 ${310 - 2.4 * y} 215 ${110 + 6.5 * y} 365 ${252 + 2.8 * y} S565 ${450 - 7.5 * y} 695 ${305 - 2 * y} S835 ${185 + 5.5 * y} 920 ${228 + y}`}
+-            />
+-          );
+-        })}
+-      </g>
+-    </svg>
+-  );
+-}
+-
+ /** The three things that decide whether connecting works, right under the button. */
+ function BeforeYouConnect() {
+   const { host, support, known } = useSession();
+@@ -525,20 +492,6 @@ export function ConnectPanel() {
+           <FindingHelp fresh={fresh} failed={connectFailure !== null} />
+         </div>
+ 
+-        <div className="studio-product">
+-          <div className="studio-art" aria-hidden="true">
+-            <StudioBackdrop />
+-            <div className="studio-halo" />
+-            <img
+-              src="./buds/studio-pair.webp"
+-              width={569}
+-              height={910}
+-              fetchPriority="high"
+-              draggable={false}
+-              alt=""
+-            />
+-          </div>
+-        </div>
+       </div>
+ 
+       {!lost && <StartGoals />}
+diff --git a/src/i18n/en.ts b/src/i18n/en.ts
+index 1e040a1..960e768 100644
+--- a/src/i18n/en.ts
++++ b/src/i18n/en.ts
+@@ -88,9 +88,9 @@ export const EN = {
+ 
+   // Footer
+   "footer.disclaimer":
+-    "AirReps Studio · built by the AirReps community. Not affiliated with Apple, Airoha, FlyCC, StarFun, BullSuper or Bluetrum.",
++    "AirStudio Android · based on AirReps Studio (MIT), built by the AirReps community. Not affiliated with Apple, Airoha, FlyCC, StarFun, BullSuper or Bluetrum.",
+   "footer.sourceOnGithub": "Source on GitHub",
+-  "footer.version": "Version {version}",
++  "footer.version": "AirStudio 0.1.0 · upstream {version}",
+ 
+   // Connect Panel (Home)
+   "connect.supportedChipsetsAria": "Supported chips",
+diff --git a/src/i18n/es.ts b/src/i18n/es.ts
+index 0df8fd5..89c169f 100644
+--- a/src/i18n/es.ts
++++ b/src/i18n/es.ts
+@@ -66,9 +66,9 @@ export const ES: Dictionary = {
+   "tabs.needsDeviceBody":
+     "Conéctalos para usar esta página. “Sonido” y “Firmware” también se abren sin auriculares.",
+   "footer.disclaimer":
+-    "AirReps Studio · creado por la comunidad de AirReps. Sin afiliación con Apple, Airoha, FlyCC, StarFun, BullSuper ni Bluetrum.",
++    "AirStudio Android · basado en AirReps Studio (MIT), creado por la comunidad de AirReps. Sin afiliación con Apple, Airoha, FlyCC, StarFun, BullSuper ni Bluetrum.",
+   "footer.sourceOnGithub": "Código fuente en GitHub",
+-  "footer.version": "Versión {version}",
++  "footer.version": "AirStudio 0.1.0 · upstream {version}",
+   "connect.supportedChipsetsAria": "Chips compatibles",
+   "connect.supports": "Admite",
+   "connect.headlineTop": "Tus AirReps,",
+@@ -3499,7 +3499,7 @@ export const ES: Dictionary = {
+   "help.step.pair": "Abre el estuche junto al iPhone y vuelve a emparejarlos.",
+   "help.step.pairMax": "Vuelve a emparejarlos con el iPhone.",
+   "help.checked": "Última comprobación: {date}, con la lista de firmware de Studio.",
+-  "help.which.title": "¿Qué AirReps tengo?",
++  "help.which.title": "¿Qué auriculares tengo?",
+   "help.which.sub": "Escribe el número de firmware y obtén el modelo",
+   "help.which.intro":
+     "Escribe o pega el número de firmware. Studio ignora todo lo demás que haya en el texto, como un número de serie.",
+diff --git a/src/i18n/it.ts b/src/i18n/it.ts
+index ec6bef8..a8716a5 100644
+--- a/src/i18n/it.ts
++++ b/src/i18n/it.ts
+@@ -66,9 +66,9 @@ export const IT: Dictionary = {
+   "tabs.needsDeviceBody":
+     "Connettili per usare questa pagina. “Suono” e “Firmware” si aprono anche senza auricolari.",
+   "footer.disclaimer":
+-    "AirReps Studio · creato dalla community AirReps. Nessuna affiliazione con Apple, Airoha, FlyCC, StarFun, BullSuper o Bluetrum.",
++    "AirStudio Android · basato su AirReps Studio (MIT), creato dalla community AirReps. Nessuna affiliazione con Apple, Airoha, FlyCC, StarFun, BullSuper o Bluetrum.",
+   "footer.sourceOnGithub": "Codice sorgente su GitHub",
+-  "footer.version": "Versione {version}",
++  "footer.version": "Versione AirStudio 0.1.0 · upstream {version}",
+   "connect.supportedChipsetsAria": "Chip supportati",
+   "connect.supports": "Supporta",
+   "connect.headlineTop": "Le tue cuffie,",
+@@ -3503,7 +3503,7 @@ export const IT: Dictionary = {
+   "help.step.pair": "Apri la custodia accanto all’iPhone e abbinali di nuovo.",
+   "help.step.pairMax": "Abbina di nuovo le cuffie all’iPhone.",
+   "help.checked": "Ultimo controllo: {date}, in base all’elenco dei firmware di Studio.",
+-  "help.which.title": "Quali AirReps ho?",
++  "help.which.title": "Quali cuffie ho?",
+   "help.which.sub": "Digita il numero del firmware e scopri il modello",
+   "help.which.intro":
+     "Digita o incolla il numero del firmware. Studio ignora tutto il resto del testo, per esempio un numero di serie.",
+diff --git a/src/i18n/parts/help.en.ts b/src/i18n/parts/help.en.ts
+index 2fe0349..73b0a51 100644
+--- a/src/i18n/parts/help.en.ts
++++ b/src/i18n/parts/help.en.ts
+@@ -176,8 +176,8 @@ export const HELP_EN = {
+   "help.step.pairMax": "Pair it with the iPhone again.",
+   "help.checked": "Last checked on {date}, against the firmware list of Studio.",
+ 
+-  // Which AirReps do I have?
+-  "help.which.title": "Which AirReps do I have?",
++  // Which headphones do I have?
++  "help.which.title": "Which headphones do I have?",
+   "help.which.sub": "Type the firmware number, get the model",
+   "help.which.intro":
+     "Type or paste the firmware number. Studio ignores everything else in the text, such as a serial number.",
+diff --git a/src/i18n/parts/help.zh.ts b/src/i18n/parts/help.zh.ts
+index 00b59e8..39f167f 100644
+--- a/src/i18n/parts/help.zh.ts
++++ b/src/i18n/parts/help.zh.ts
+@@ -154,7 +154,7 @@ export const HELP_ZH: Record<keyof typeof HELP_EN, string> = {
+   "help.checked": "最后核对日期：{date}，依据 Studio 的固件列表。",
+ 
+   // 我的是哪一款？
+-  "help.which.title": "我的 AirReps 是哪一款？",
++  "help.which.title": "我的耳机是哪一款？",
+   "help.which.sub": "输入固件版本号，找到型号",
+   "help.which.intro": "请输入或粘贴固件版本号。文字中的其他内容（例如序列号）会被忽略。",
+   "help.which.connectBody": "找不到版本号？请连接耳机，Studio 会从耳机读取。",
+diff --git a/src/i18n/ru.ts b/src/i18n/ru.ts
+index 0f21e0d..4e0819d 100644
+--- a/src/i18n/ru.ts
++++ b/src/i18n/ru.ts
+@@ -66,9 +66,9 @@ export const RU: Dictionary = {
+   "tabs.needsDeviceBody":
+     "Без подключения эта страница не работает. Разделы «Звук» и «Прошивка» открываются и без наушников.",
+   "footer.disclaimer":
+-    "AirReps Studio · создано сообществом AirReps. Проект не связан с Apple, Airoha, FlyCC, StarFun, BullSuper или Bluetrum.",
++    "AirStudio Android · на основе AirReps Studio (MIT), создано сообществом AirReps. Проект не связан с Apple, Airoha, FlyCC, StarFun, BullSuper или Bluetrum.",
+   "footer.sourceOnGithub": "Исходный код на GitHub",
+-  "footer.version": "Версия {version}",
++  "footer.version": "AirStudio 0.1.0 · upstream {version}",
+   "connect.supportedChipsetsAria": "Поддерживаемые чипы",
+   "connect.supports": "Для чипов",
+   "connect.headlineTop": "Ваши AirReps,",
+@@ -3448,7 +3448,7 @@ export const RU: Dictionary = {
+   "help.step.pair": "Откройте кейс рядом с iPhone и заново создайте пару.",
+   "help.step.pairMax": "Заново создайте пару с iPhone.",
+   "help.checked": "Сведения проверены {date} по списку прошивок Studio.",
+-  "help.which.title": "Какие у меня AirReps?",
++  "help.which.title": "Какие у меня наушники?",
+   "help.which.sub": "Введите номер прошивки и узнайте модель",
+   "help.which.intro":
+     "Введите или вставьте номер прошивки. Всё остальное в тексте, например серийный номер, Studio не учитывает.",
+diff --git a/src/i18n/vi.ts b/src/i18n/vi.ts
+index e9b09e1..cafbf9e 100644
+--- a/src/i18n/vi.ts
++++ b/src/i18n/vi.ts
+@@ -66,9 +66,9 @@ export const VI: Dictionary = {
+   "tabs.needsDeviceBody":
+     "Kết nối tai nghe để dùng trang này. “Âm thanh” và “Firmware” vẫn mở được khi không có tai nghe.",
+   "footer.disclaimer":
+-    "AirReps Studio · do cộng đồng AirReps xây dựng. Không liên quan đến Apple, Airoha, FlyCC, StarFun, BullSuper hay Bluetrum.",
++    "AirStudio Android · dựa trên AirReps Studio (MIT) do cộng đồng AirReps xây dựng. Không liên quan đến Apple, Airoha, FlyCC, StarFun, BullSuper hay Bluetrum.",
+   "footer.sourceOnGithub": "Mã nguồn trên GitHub",
+-  "footer.version": "Phiên bản {version}",
++  "footer.version": "AirStudio 0.1.0 · upstream {version}",
+   "connect.supportedChipsetsAria": "Các chip được hỗ trợ",
+   "connect.supports": "Hỗ trợ",
+   "connect.headlineTop": "AirReps của bạn,",
+@@ -3395,7 +3395,7 @@ export const VI: Dictionary = {
+   "help.step.pairMax": "Ghép đôi lại tai nghe với iPhone.",
+   "help.checked":
+     "Kiểm tra lần cuối vào ngày {date}, đối chiếu với danh sách firmware của Studio.",
+-  "help.which.title": "Tai nghe AirReps của tôi là mẫu nào?",
++  "help.which.title": "Tai nghe của tôi là mẫu nào?",
+   "help.which.sub": "Nhập số phiên bản firmware để biết mẫu tai nghe",
+   "help.which.intro":
+     "Nhập hoặc dán số phiên bản firmware. Studio bỏ qua mọi thứ khác trong đoạn văn bản, chẳng hạn số sê-ri.",
+diff --git a/src/i18n/zh.ts b/src/i18n/zh.ts
+index 567727f..d54646a 100644
+--- a/src/i18n/zh.ts
++++ b/src/i18n/zh.ts
+@@ -88,9 +88,9 @@ export const ZH: Record<MessageKey, string> = {
+ 
+   // Footer
+   "footer.disclaimer":
+-    "AirReps Studio · 由 AirReps 社区开发，与 Apple、Airoha、FlyCC、StarFun、BullSuper 或中科蓝讯 (Bluetrum) 无隶属关系。",
++    "AirStudio Android · 基于 AirReps Studio (MIT)，由 AirReps 社区开发，与 Apple、Airoha、FlyCC、StarFun、BullSuper 或中科蓝讯 (Bluetrum) 无隶属关系。",
+   "footer.sourceOnGithub": "GitHub 源码",
+-  "footer.version": "版本 {version}",
++  "footer.version": "AirStudio 0.1.0 · upstream {version}",
+ 
+   // Connect Panel (Home)
+   "connect.supportedChipsetsAria": "支持的芯片",
