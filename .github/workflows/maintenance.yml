@@ -1,0 +1,50 @@
+name: Weekly maintenance check
+on:
+  schedule:
+    - cron: "17 7 * * 1" # Mondays 07:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  sync-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check upstream pin and forbidden assets
+        id: check
+        run: |
+          pin=$(grep -oE 'UPSTREAM_COMMIT="[0-9a-f]{40}"' scripts/build.sh | cut -d'"' -f2)
+          head=$(git ls-remote https://github.com/airpodsreplicas/airreps-studio.git HEAD | cut -f1)
+          echo "pin=$pin" >> "$GITHUB_OUTPUT"
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          bad=$(find . -path ./.git -prune -o -type f \( -name '*.bin' -o -name '*.up' -o -name '*.keystore' -o -name '*.jks' \) -print)
+          test -z "$bad" || { echo "Forbidden files:"; echo "$bad"; exit 1; }
+      - name: Open or update upstream-sync issue
+        if: steps.check.outputs.pin != steps.check.outputs.head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIN: ${{ steps.check.outputs.pin }}
+          HEAD: ${{ steps.check.outputs.head }}
+        run: |
+          title="Upstream sync available"
+          body="Upstream AirReps Studio HEAD is now \`$HEAD\`; this wrapper pins \`$PIN\`.
+
+          AI-assisted triage will prepare a sync PR (rebase patches, build, test). Merge only after green CI and maintainer approval — no auto-merge."
+          existing=$(gh issue list --search "$title in:title" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body" --label maintenance || \
+              gh issue create --title "$title" --body "$body"
+          fi
+      - name: AI triage (maintainer-configured, optional)
+        env:
+          AI_TRIAGE_API_KEY: ${{ secrets.AI_TRIAGE_API_KEY }}
+        run: |
+          if [ -z "$AI_TRIAGE_API_KEY" ]; then
+            echo "AI triage secret not configured; skipping. Triage happens maintainer-side."
+          else
+            echo "AI triage is configured maintainer-side; this workflow never auto-merges."
+          fi
