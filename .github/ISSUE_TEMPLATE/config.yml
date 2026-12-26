@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas (Discussions)
+    url: https://github.com/Nessunissimo/airstudio-android/discussions
+    about: Ask whether a model works, share EQ presets, propose ideas.
+  - name: Upstream AirReps Studio
+    url: https://github.com/airpodsreplicas/airreps-studio
+    about: Firmware catalogue and web version live upstream.
