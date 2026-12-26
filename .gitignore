@@ -1,0 +1,31 @@
+# Build outputs and caches
+.cache/
+dist-test/
+build/
+dist/
+node_modules/
+*.apk
+*.aab
+
+# Signing material — never commit keys
+*.keystore
+*.jks
+keystore.properties
+local.properties
+
+# Launcher icons are copied from pinned upstream at build time, never committed
+android/app/res/mipmap-xxxhdpi/ic_launcher.png
+android/app/res/drawable-nodpi/ic_launcher_foreground.png
+
+# Firmware and third-party assets we do not redistribute
+firmware/
+*.bin
+*.up
+chimes/
+buds/
+chips/
+og-banner.png
+
+# Logs and personal files
+*.log
+.DS_Store
