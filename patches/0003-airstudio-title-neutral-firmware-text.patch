@@ -1,0 +1,1444 @@
+diff --git a/index.html b/index.html
+index 0b1ab4b..582e133 100644
+--- a/index.html
++++ b/index.html
+@@ -16,10 +16,10 @@
+     />
+     <title data-text="app.title"></title>
+     <link rel="canonical" href="https://studio.airpodsreplicas.com/" />
+-    <meta property="og:site_name" content="AirReps Studio" />
++    <meta property="og:site_name" content="AirStudio Android" />
+     <meta property="og:type" content="website" />
+     <meta property="og:url" content="https://studio.airpodsreplicas.com" />
+-    <meta property="og:title" content="AirReps Studio: Firmware, Sound &amp; Controls for AirReps" />
++    <meta property="og:title" content="AirStudio Android: firmware, sound and controls for replica earbuds" />
+     <meta
+       property="og:description"
+       content="Update your AirPods replicas, tune the sound and change what taps, noise cancelling and the iPhone popup do. For TigerBuilder (Airoha), Huilian, HR and Bluetrum earbuds, right in Chrome or Edge."
+@@ -27,9 +27,9 @@
+     <meta property="og:image" content="https://studio.airpodsreplicas.com/og-banner.png?v=2" />
+     <meta property="og:image:width" content="1200" />
+     <meta property="og:image:height" content="630" />
+-    <meta property="og:image:alt" content="AirReps Studio: Your AirReps, fully unlocked" />
++    <meta property="og:image:alt" content="AirStudio Android" />
+     <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:title" content="AirReps Studio: Firmware, Sound &amp; Controls for AirReps" />
++    <meta name="twitter:title" content="AirStudio Android: firmware, sound and controls for replica earbuds" />
+     <meta
+       name="twitter:description"
+       content="Update your AirPods replicas, tune the sound and change what taps, noise cancelling and the iPhone popup do. For TigerBuilder (Airoha), Huilian, HR and Bluetrum earbuds, right in Chrome or Edge."
+@@ -58,7 +58,7 @@
+             class="size-[30px] flex-none drop-shadow-[0_4px_12px_rgba(236,100,93,0.28)] lg:size-[34px]"
+           />
+           <span class="text-[16px] font-semibold tracking-[-0.035em] whitespace-nowrap lg:text-[18px]" translate="no">
+-            AirReps <span class="font-normal text-[#bababe]">Studio</span>
++            Air<span class="font-normal text-[#bababe]">Studio</span> <span class="text-[11px] font-normal text-[#8e8e93]">Android</span>
+           </span>
+         </div>
+       </header>
+diff --git a/public/404.html b/public/404.html
+index 452ab20..c3866c3 100644
+--- a/public/404.html
++++ b/public/404.html
+@@ -11,7 +11,7 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <meta name="color-scheme" content="dark" />
+     <meta name="robots" content="noindex" />
+-    <title>Page not found · AirReps Studio</title>
++    <title>Page not found · AirStudio</title>
+     <style>
+       body {
+         margin: 0;
+@@ -39,7 +39,7 @@
+   </head>
+   <body>
+     <h1>This page doesn’t exist</h1>
+-    <p><a href="/">Open AirReps Studio</a></p>
+-    <p lang="zh"><a href="/">打开 AirReps Studio</a></p>
++    <p><a href="/">Open AirStudio</a></p>
++    <p lang="zh"><a href="/">打开 AirStudio</a></p>
+   </body>
+ </html>
+diff --git a/public/manifest.webmanifest b/public/manifest.webmanifest
+index 9bcfc6f..9e8eb75 100644
+--- a/public/manifest.webmanifest
++++ b/public/manifest.webmanifest
+@@ -1,6 +1,6 @@
+ {
+   "id": "/",
+-  "name": "AirReps Studio",
++  "name": "AirStudio Android",
+   "short_name": "Studio",
+   "description": "Update your AirPods replicas, tune the sound and change what they do.",
+   "start_url": "/",
+diff --git a/src/App.tsx b/src/App.tsx
+index c61aebd..4b6afc5 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -159,7 +159,7 @@ function Header() {
+               (session || reconnecting) && "lg:max-[1199px]:hidden",
+             )}
+           >
+-            AirReps <span className="font-normal text-[#bababe]">Studio</span>
++            Air<span className="font-normal text-[#bababe]">Studio</span> <span className="text-[11px] font-normal text-[#8e8e93]">Android</span>
+           </span>
+         </button>
+         {named && (
+diff --git a/src/i18n/en.ts b/src/i18n/en.ts
+index d6c3d52..1e040a1 100644
+--- a/src/i18n/en.ts
++++ b/src/i18n/en.ts
+@@ -67,10 +67,10 @@ export const EN = {
+   "chipset.short.hl": "Huilian",
+   "chipset.short.hr": "HR",
+   "chipset.short.bt": "Bluetrum",
+-  "app.title": "AirReps Studio: Firmware, Sound & Controls for AirReps",
++  "app.title": "AirStudio Android",
+ 
+   // Header & navigation
+-  "header.homeAria": "AirReps Studio home",
++  "header.homeAria": "AirStudio home",
+   "header.connected": "Connected",
+   "header.compatibleModels": "Supported models",
+   "header.language": "Language",
+@@ -940,19 +940,19 @@ export const EN = {
+   "firmware.badgeBeta": "Experimental",
+   // Catalog advisories (what to know before choosing a build)
+   "firmware.advisoryIcloudBeta":
+-    "Not confirmed on real hardware. Another version with the same iCloud part, the one for AirPods Max V3 (H25), is withdrawn until it has been checked. After installing it, the button, ANC and wearing detection stopped working on one headset. A community report later found the cause: every Max update resets what the headset knows about its Smart Case. Putting it in the Smart Case fixes that. The H25 version stays unavailable until it has been tested again on an H25 with this step.",
++    "Not confirmed on real hardware. Another version with the same experimental part, the one for AirPods Max V3 (H25), is withdrawn until it has been checked. After installing it, the button, ANC and wearing detection stopped working on one headset. A community report later found the cause: every Max update resets what the headset knows about its Smart Case. Putting it in the Smart Case fixes that. The H25 version stays unavailable until it has been tested again on an H25 with this step.",
+   "firmware.advisoryEmulationOnly":
+     "Only tested in a simulation on a computer. Not yet confirmed on real earbuds.",
+   "firmware.advisoryArcadeChimes":
+     "This version is older than the fixes for the chimes. Its chimes start without a short silence and play about 7 dB louder than the original ones.",
+   "firmware.advisoryPatchedFallback":
+-    "Use this if ULTRA causes problems. It only unlocks the popup and fixes the name. It does not include iCloud Connect.",
++    "Use this if ULTRA causes problems. It only unlocks the popup and fixes the name. It does not include the experimental cloud-account feature.",
+   "firmware.advisoryChimesAndNameOnly":
+-    "Contains new chimes and the fix for the default name, nothing else. It does not include iCloud Connect. “ULTRA” in the version only marks a community version.",
++    "Contains new chimes and the fix for the default name, nothing else. It does not include the experimental cloud-account feature. The version label only marks a community build.",
+   "firmware.advisoryChimesOnly":
+-    "Contains new chimes, nothing else. It does not include iCloud Connect. “ULTRA” in the version only marks a community version.",
++    "Contains new chimes, nothing else. It does not include the experimental cloud-account feature. The version label only marks a community build.",
+   "firmware.advisoryNameFixOnly":
+-    "Contains the fix for the default name, nothing else. It does not include iCloud Connect or new chimes. “ULTRA” in the version only marks a community version.",
++    "Contains the fix for the default name, nothing else. It does not include the experimental cloud-account feature or new chimes. The version label only marks a community build.",
+   "firmware.advisoryPreviousRelease":
+     "An older version, kept so that you can go back. The recommended version is newer. Installing either one resets the name and the settings of the earbuds to default. The pairing stays.",
+   "firmware.advisoryTester":
+diff --git a/src/i18n/es.ts b/src/i18n/es.ts
+index 8e7a150..0df8fd5 100644
+--- a/src/i18n/es.ts
++++ b/src/i18n/es.ts
+@@ -50,8 +50,8 @@ export const ES: Dictionary = {
+   "chipset.short.hl": "Huilian",
+   "chipset.short.hr": "HR",
+   "chipset.short.bt": "Bluetrum",
+-  "app.title": "AirReps Studio: firmware, sonido y controles para AirReps",
+-  "header.homeAria": "Inicio de AirReps Studio",
++  "app.title": "AirStudio Android",
++  "header.homeAria": "AirStudio home",
+   "header.connected": "Conectados",
+   "header.compatibleModels": "Modelos compatibles",
+   "header.language": "Idioma",
+@@ -893,13 +893,13 @@ export const ES: Dictionary = {
+   "firmware.advisoryArcadeChimes":
+     "Esta versión es anterior a las correcciones de los tonos de aviso. A sus tonos de aviso les falta el breve silencio del principio y suenan unos 7 dB más alto que los originales.",
+   "firmware.advisoryPatchedFallback":
+-    "Usa esta versión si ULTRA da problemas. Solo desbloquea la ventana emergente del iPhone y corrige el nombre. No incluye iCloud Connect.",
++    "Usa esta versión si ULTRA da problemas. Solo desbloquea la ventana emergente del iPhone y corrige el nombre. No incluye the experimental cloud-account feature.",
+   "firmware.advisoryChimesAndNameOnly":
+-    "Contiene tonos de aviso nuevos y la corrección del nombre predeterminado, nada más. No incluye iCloud Connect. “ULTRA” en la versión solo indica que es una versión de la comunidad.",
++    "Contiene tonos de aviso nuevos y la corrección del nombre predeterminado, nada más. No incluye the experimental cloud-account feature. “ULTRA” en la versión solo indica que es una versión de la comunidad.",
+   "firmware.advisoryChimesOnly":
+-    "Contiene tonos de aviso nuevos, nada más. No incluye iCloud Connect. “ULTRA” en la versión solo indica que es una versión de la comunidad.",
++    "Contiene tonos de aviso nuevos, nada más. No incluye the experimental cloud-account feature. “ULTRA” en la versión solo indica que es una versión de la comunidad.",
+   "firmware.advisoryNameFixOnly":
+-    "Contiene la corrección del nombre predeterminado, nada más. No incluye iCloud Connect ni tonos de aviso nuevos. “ULTRA” en la versión solo indica que es una versión de la comunidad.",
++    "Contiene la corrección del nombre predeterminado, nada más. No incluye the experimental cloud-account feature ni tonos de aviso nuevos. “ULTRA” en la versión solo indica que es una versión de la comunidad.",
+   "firmware.advisoryPreviousRelease":
+     "Una versión anterior, que se conserva para que puedas volver a ella. La versión recomendada es más nueva. Al instalar cualquiera de las dos, el nombre y los ajustes de los auriculares vuelven a los valores predeterminados. El emparejamiento se conserva.",
+   "firmware.advisoryTester":
+@@ -2152,24 +2152,24 @@ export const ES: Dictionary = {
+     "Tus auriculares tienen el firmware {from}. Esta versión se basa en el {to}, que es más antiguo, así que puede que se pierdan correcciones de la versión más nueva.",
+   "fw.older.ack":
+     "Entiendo que mis auriculares tienen el firmware {from}, que la versión que elegí se basa en el {to}, que es más antiguo, y que es posible que se pierdan correcciones de la versión más nueva.",
+-  "fw.benefit.icloud": "Se emparejan a través de iCloud como los AirPods de Apple",
++  "fw.benefit.icloud": "Experimental cloud-account pairing",
+   "fw.benefit.popup":
+     "La ventana emergente del iPhone funciona y está activada desde el principio",
+   "fw.benefit.chimesQuieter":
+-    "Tonos de aviso más bajos que suenan como los de los AirPods de Apple",
++    "Quieter alert sounds",
+   "fw.benefit.chimesRingOut":
+-    "Tonos de aviso más bajos que suenan hasta el final en lugar de cortarse de golpe",
++    "Alert sounds that ring out instead of stopping short",
+   "fw.benefit.chimesLonger":
+-    "Tonos de aviso que suenan hasta el final en lugar de cortarse de golpe",
+-  "fw.benefit.chimesAirPods": "Los tonos de aviso de los AirPods de Apple",
+-  "fw.benefit.chimesAirPodsPro": "Los tonos de aviso de los AirPods Pro",
++    "Longer alert sounds that ring out",
++  "fw.benefit.chimesAirPods": "New alert sounds",
++  "fw.benefit.chimesAirPodsPro": "New alert sounds",
+   "fw.benefit.chimesUnchanged": "Los tonos de aviso se quedan como están",
+   "fw.benefit.retroSounds": "Sonidos de un videojuego arcade de 8 bits",
+   "fw.benefit.volumeTicks": "Un clic suave cada vez que deslizas para cambiar el volumen",
+   "fw.benefit.ticksSofter": "Clics más suaves al deslizar para cambiar el volumen",
+-  "fw.benefit.namePro": "El nombre predeterminado es AirPods Pro",
+-  "fw.benefit.nameAirPods": "El nombre predeterminado es AirPods",
+-  "fw.benefit.nameMax": "El nombre predeterminado es AirPods Max",
++  "fw.benefit.namePro": "Corrected default name",
++  "fw.benefit.nameAirPods": "Corrected default name",
++  "fw.benefit.nameMax": "Corrected default name",
+   "fw.benefit.tuningUnchanged": "El sonido y la cancelación de ruido se quedan como están",
+   "fw.benefit.calibrationKept": "Conserva la calibración de fábrica de tus auriculares",
+   "fw.benefit.appleModeRepair":
+@@ -2185,7 +2185,7 @@ export const ES: Dictionary = {
+     "Al pulsar reproducir deberías oír el sonido al instante, aunque suene otro dispositivo",
+   "fw.benefit.iosPairing": "Corrige el emparejamiento y la reproducción con iOS 27",
+   "fw.benefit.newerIphonesTest": "Debería permitir que los iPhone con iOS 26 y 27 se emparejen",
+-  "fw.benefit.previousUltra": "La versión ULTRA anterior, por si quieres volver a ella",
++  "fw.benefit.previousUltra": "Previous community build, if you want to go back",
+   "fw.benefit.makersOwn": "El firmware propio del fabricante, sin cambios",
+   "fw.row.all": "Todas las versiones para tus auriculares",
+   "fw.row.allSub": "Recomendada, anteriores, del fabricante y de prueba",
+@@ -2935,7 +2935,7 @@ export const ES: Dictionary = {
+   "flash.file.tooSmall":
+     "Este archivo es demasiado pequeño para ser el firmware de estos auriculares.",
+   "flash.file.withdrawn":
+-    "Esta versión de prueba con iCloud Connect se retiró después de que llegaran informes de problemas con los auriculares. Elige otra versión de la lista.",
++    "Esta versión de prueba con the experimental cloud-account feature se retiró después de que llegaran informes de problemas con los auriculares. Elige otra versión de la lista.",
+   "flash.file.damaged":
+     "El archivo de firmware está dañado o incompleto. No se escribió nada. Descárgalo otra vez.",
+   "flash.file.wrongChip":
+diff --git a/src/i18n/it.ts b/src/i18n/it.ts
+index 845ffc5..ec6bef8 100644
+--- a/src/i18n/it.ts
++++ b/src/i18n/it.ts
+@@ -50,8 +50,8 @@ export const IT: Dictionary = {
+   "chipset.short.hl": "Huilian",
+   "chipset.short.hr": "HR",
+   "chipset.short.bt": "Bluetrum",
+-  "app.title": "AirReps Studio: firmware, suono e comandi per AirReps",
+-  "header.homeAria": "Home di AirReps Studio",
++  "app.title": "AirStudio Android",
++  "header.homeAria": "AirStudio home",
+   "header.connected": "Connesso",
+   "header.compatibleModels": "Modelli supportati",
+   "header.language": "Lingua",
+@@ -890,19 +890,19 @@ export const IT: Dictionary = {
+   "firmware.otherCommunityMods": "Altre versioni della community",
+   "firmware.badgeBeta": "Sperimentale",
+   "firmware.advisoryIcloudBeta":
+-    "Non confermata su hardware reale. Un’altra versione con la stessa parte iCloud, quella per le AirPods Max V3 (H25), è ritirata finché non sarà stata controllata. Dopo l’installazione di quella versione, su un paio di cuffie hanno smesso di funzionare il tasto, l’ANC e il sensore che riconosce se le indossi. In seguito una segnalazione della community ha trovato la causa: ogni aggiornamento delle AirPods Max azzera ciò che le cuffie sanno della loro Smart Case. Per risolvere basta metterle nella Smart Case. La versione per H25 resta non disponibile finché non sarà stata provata di nuovo su cuffie H25 con questo passaggio.",
++    "Non confermata su hardware reale. Un’altra versione con la stessa parte sperimentale, quella per le AirPods Max V3 (H25), è ritirata finché non sarà stata controllata. Dopo l’installazione di quella versione, su un paio di cuffie hanno smesso di funzionare il tasto, l’ANC e il sensore che riconosce se le indossi. In seguito una segnalazione della community ha trovato la causa: ogni aggiornamento delle AirPods Max azzera ciò che le cuffie sanno della loro Smart Case. Per risolvere basta metterle nella Smart Case. La versione per H25 resta non disponibile finché non sarà stata provata di nuovo su cuffie H25 con questo passaggio.",
+   "firmware.advisoryEmulationOnly":
+     "Provata solo in una simulazione al computer. Non ancora confermata su auricolari reali.",
+   "firmware.advisoryArcadeChimes":
+     "Questa versione è precedente alle correzioni degli avvisi sonori. I suoi avvisi sonori partono senza un breve silenzio iniziale e sono circa 7 dB più forti di quelli originali.",
+   "firmware.advisoryPatchedFallback":
+-    "Usala se ULTRA dà problemi. Si limita a sbloccare il popup e a correggere il nome. Non include iCloud Connect.",
++    "Usala se ULTRA dà problemi. Si limita a sbloccare il popup e a correggere il nome. Non include the experimental cloud-account feature.",
+   "firmware.advisoryChimesAndNameOnly":
+-    "Contiene nuovi avvisi sonori e la correzione del nome predefinito, nient’altro. Non include iCloud Connect. “ULTRA” nel nome della versione indica soltanto che viene dalla community.",
++    "Contiene nuovi avvisi sonori e la correzione del nome predefinito, nient’altro. Non include the experimental cloud-account feature. L’etichetta della versione indica soltanto una build della community.",
+   "firmware.advisoryChimesOnly":
+-    "Contiene nuovi avvisi sonori, nient’altro. Non include iCloud Connect. “ULTRA” nel nome della versione indica soltanto che viene dalla community.",
++    "Contiene nuovi avvisi sonori, nient’altro. Non include the experimental cloud-account feature. L’etichetta della versione indica soltanto una build della community.",
+   "firmware.advisoryNameFixOnly":
+-    "Contiene la correzione del nome predefinito, nient’altro. Non include né iCloud Connect né nuovi avvisi sonori. “ULTRA” nel nome della versione indica soltanto che viene dalla community.",
++    "Contiene la correzione del nome predefinito, nient’altro. Non include né the experimental cloud-account feature né nuovi avvisi sonori. L’etichetta della versione indica soltanto una build della community.",
+   "firmware.advisoryPreviousRelease":
+     "Una versione meno recente, conservata per permetterti di tornare indietro. La versione consigliata è più recente. Se installi l’una o l’altra, il nome e le impostazioni degli auricolari tornano ai valori predefiniti. L’abbinamento resta.",
+   "firmware.advisoryTester":
+@@ -2156,23 +2156,23 @@ export const IT: Dictionary = {
+     "I tuoi auricolari hanno la versione {from}. Questa versione si basa su {to}, che è meno recente, quindi le correzioni della versione più recente potrebbero andare perse.",
+   "fw.older.ack":
+     "Ho capito che i miei auricolari hanno la versione {from}, che la versione che ho scelto si basa sulla {to}, meno recente, e che le correzioni della versione più recente potrebbero andare perse.",
+-  "fw.benefit.icloud": "Abbinamento tramite iCloud, come gli AirPods di Apple",
++  "fw.benefit.icloud": "Experimental cloud-account pairing",
+   "fw.benefit.popup": "Il popup dell’iPhone funziona ed è attivo da subito",
+   "fw.benefit.chimesQuieter":
+-    "Avvisi sonori meno forti, che suonano come quelli degli AirPods di Apple",
++    "Quieter alert sounds",
+   "fw.benefit.chimesRingOut":
+-    "Avvisi sonori meno forti, che sfumano in modo naturale invece di fermarsi di colpo",
++    "Alert sounds that ring out instead of stopping short",
+   "fw.benefit.chimesLonger":
+-    "Avvisi sonori che sfumano in modo naturale invece di fermarsi di colpo",
+-  "fw.benefit.chimesAirPods": "Gli avvisi sonori degli AirPods di Apple",
+-  "fw.benefit.chimesAirPodsPro": "Gli avvisi sonori degli AirPods Pro",
++    "Longer alert sounds that ring out",
++  "fw.benefit.chimesAirPods": "New alert sounds",
++  "fw.benefit.chimesAirPodsPro": "New alert sounds",
+   "fw.benefit.chimesUnchanged": "Gli avvisi sonori restano come sono",
+   "fw.benefit.retroSounds": "Suoni di un videogioco arcade a 8 bit",
+   "fw.benefit.volumeTicks": "Un clic leggero ogni volta che scorri per regolare il volume",
+   "fw.benefit.ticksSofter": "Clic più leggeri quando scorri per regolare il volume",
+-  "fw.benefit.namePro": "Il nome predefinito è AirPods Pro",
+-  "fw.benefit.nameAirPods": "Il nome predefinito è AirPods",
+-  "fw.benefit.nameMax": "Il nome predefinito è AirPods Max",
++  "fw.benefit.namePro": "Corrected default name",
++  "fw.benefit.nameAirPods": "Corrected default name",
++  "fw.benefit.nameMax": "Corrected default name",
+   "fw.benefit.tuningUnchanged": "Il suono e la cancellazione del rumore restano come sono",
+   "fw.benefit.calibrationKept": "Mantiene la calibrazione di fabbrica dei tuoi auricolari",
+   "fw.benefit.appleModeRepair":
+@@ -2188,7 +2188,7 @@ export const IT: Dictionary = {
+     "Quando premi play dovresti sentire subito l’audio, anche se sta suonando un altro dispositivo",
+   "fw.benefit.iosPairing": "Corregge l’abbinamento e la riproduzione con iOS 27",
+   "fw.benefit.newerIphonesTest": "Dovrebbe permettere l’abbinamento agli iPhone con iOS 26 e 27",
+-  "fw.benefit.previousUltra": "La versione ULTRA precedente, se vuoi tornare indietro",
++  "fw.benefit.previousUltra": "Previous community build, if you want to go back",
+   "fw.benefit.makersOwn": "Il firmware del produttore, senza modifiche",
+   "fw.row.all": "Tutte le versioni per i tuoi auricolari",
+   "fw.row.allSub": "Consigliate, meno recenti, del produttore e di test",
+@@ -2937,7 +2937,7 @@ export const IT: Dictionary = {
+   "flash.file.tooSmall":
+     "Questo file è troppo piccolo per essere un firmware per questi auricolari.",
+   "flash.file.withdrawn":
+-    "Questa versione di test con iCloud Connect è stata ritirata dopo alcune segnalazioni di problemi con gli auricolari. Scegli un’altra versione dall’elenco.",
++    "Questa versione di test con the experimental cloud-account feature è stata ritirata dopo alcune segnalazioni di problemi con gli auricolari. Scegli un’altra versione dall’elenco.",
+   "flash.file.damaged":
+     "Il file firmware è danneggiato o incompleto. Non è stato scritto nulla. Scaricalo di nuovo.",
+   "flash.file.wrongChip":
+diff --git a/src/i18n/parts/firmware2.en.ts b/src/i18n/parts/firmware2.en.ts
+index e03b0ef..0bf2530 100644
+--- a/src/i18n/parts/firmware2.en.ts
++++ b/src/i18n/parts/firmware2.en.ts
+@@ -53,20 +53,20 @@ export const FIRMWARE2_EN = {
+     "I understand that my earbuds run {from}, that the version I picked is made from the older {to}, and that fixes from the newer version may be lost.",
+ 
+   // What a build does for an owner
+-  "fw.benefit.icloud": "Pairs through iCloud like real AirPods",
++  "fw.benefit.icloud": "Experimental cloud-account pairing",
+   "fw.benefit.popup": "The iPhone popup works and is on from the start",
+-  "fw.benefit.chimesQuieter": "Quieter chimes that sound like the ones of real AirPods",
+-  "fw.benefit.chimesRingOut": "Quieter chimes that ring out instead of stopping short",
+-  "fw.benefit.chimesLonger": "Chimes that ring out instead of stopping short",
+-  "fw.benefit.chimesAirPods": "The chimes of real AirPods",
+-  "fw.benefit.chimesAirPodsPro": "The chimes of AirPods Pro",
++  "fw.benefit.chimesQuieter": "Quieter alert sounds",
++  "fw.benefit.chimesRingOut": "Alert sounds that ring out instead of stopping short",
++  "fw.benefit.chimesLonger": "Longer alert sounds that ring out",
++  "fw.benefit.chimesAirPods": "New alert sounds",
++  "fw.benefit.chimesAirPodsPro": "New alert sounds",
+   "fw.benefit.chimesUnchanged": "The chimes stay as they are",
+   "fw.benefit.retroSounds": "Sounds from an 8-bit arcade game",
+   "fw.benefit.volumeTicks": "A soft tick with every volume swipe",
+   "fw.benefit.ticksSofter": "Softer ticks when you swipe the volume",
+-  "fw.benefit.namePro": "The default name is AirPods Pro",
+-  "fw.benefit.nameAirPods": "The default name is AirPods",
+-  "fw.benefit.nameMax": "The default name is AirPods Max",
++  "fw.benefit.namePro": "Corrected default name",
++  "fw.benefit.nameAirPods": "Corrected default name",
++  "fw.benefit.nameMax": "Corrected default name",
+   "fw.benefit.tuningUnchanged": "Sound and noise cancelling stay as they are",
+   "fw.benefit.calibrationKept": "Keeps the factory tuning of your earbuds",
+   "fw.benefit.appleModeRepair":
+@@ -80,7 +80,7 @@ export const FIRMWARE2_EN = {
+     "Pressing play should get you the sound at once, also while another device plays",
+   "fw.benefit.iosPairing": "Fixes pairing and playback with iOS 27",
+   "fw.benefit.newerIphonesTest": "Should let iPhones with iOS 26 and 27 pair",
+-  "fw.benefit.previousUltra": "The previous ULTRA, if you want to go back",
++  "fw.benefit.previousUltra": "Previous community build, if you want to go back",
+   "fw.benefit.makersOwn": "The maker’s own firmware, unchanged",
+ 
+   // Rows on the first page, and the pages behind them
+diff --git a/src/i18n/parts/firmware2.zh.ts b/src/i18n/parts/firmware2.zh.ts
+index 40cdc92..2b936c3 100644
+--- a/src/i18n/parts/firmware2.zh.ts
++++ b/src/i18n/parts/firmware2.zh.ts
+@@ -44,20 +44,20 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
+   "fw.older.note": "你的耳机运行 {from}。此版本基于较旧的 {to} 制作，因此可能会失去新版本中的修复。",
+   "fw.older.ack": "我了解我的耳机运行 {from}，我选择的版本基于较旧的 {to} 制作，可能会失去新版本中的修复。",
+ 
+-  "fw.benefit.icloud": "像正品 AirPods 一样通过 iCloud 配对",
++  "fw.benefit.icloud": "Experimental cloud-account pairing",
+   "fw.benefit.popup": "iPhone 弹窗可用，并且默认开启",
+-  "fw.benefit.chimesQuieter": "提示音更轻，听起来更像正品 AirPods",
+-  "fw.benefit.chimesRingOut": "提示音更轻，尾音自然，不再突然中断",
+-  "fw.benefit.chimesLonger": "提示音尾音自然，不再突然中断",
+-  "fw.benefit.chimesAirPods": "正品 AirPods 的提示音",
+-  "fw.benefit.chimesAirPodsPro": "AirPods Pro 的提示音",
++  "fw.benefit.chimesQuieter": "Quieter alert sounds",
++  "fw.benefit.chimesRingOut": "Alert sounds that ring out instead of stopping short",
++  "fw.benefit.chimesLonger": "Longer alert sounds that ring out",
++  "fw.benefit.chimesAirPods": "New alert sounds",
++  "fw.benefit.chimesAirPodsPro": "New alert sounds",
+   "fw.benefit.chimesUnchanged": "提示音保持不变",
+   "fw.benefit.retroSounds": "8 位街机游戏风格的提示音",
+   "fw.benefit.volumeTicks": "滑动调节音量时，有轻柔的提示声",
+   "fw.benefit.ticksSofter": "滑动调节音量时，提示声更轻",
+-  "fw.benefit.namePro": "默认名称为 AirPods Pro",
+-  "fw.benefit.nameAirPods": "默认名称为 AirPods",
+-  "fw.benefit.nameMax": "默认名称为 AirPods Max",
++  "fw.benefit.namePro": "Corrected default name",
++  "fw.benefit.nameAirPods": "Corrected default name",
++  "fw.benefit.nameMax": "Corrected default name",
+   "fw.benefit.tuningUnchanged": "声音和降噪保持不变",
+   "fw.benefit.calibrationKept": "保留耳机的出厂声音校准",
+   "fw.benefit.appleModeRepair": "如果 iPhone 不显示型号和序列号只是因为 Apple 模式关闭，耳机会自行开启它",
+@@ -69,7 +69,7 @@ export const FIRMWARE2_ZH: Record<keyof typeof FIRMWARE2_EN, string> = {
+   "fw.benefit.playTakesOver": "即使其他设备正在播放，按下播放后也应该马上有声音",
+   "fw.benefit.iosPairing": "修复 iOS 27 的配对和播放问题",
+   "fw.benefit.newerIphonesTest": "应该能让 iOS 26 和 27 的 iPhone 配对",
+-  "fw.benefit.previousUltra": "上一个 ULTRA 版本，方便你退回",
++  "fw.benefit.previousUltra": "Previous community build, if you want to go back",
+   "fw.benefit.makersOwn": "厂商自己的固件，没有改动",
+ 
+   "fw.row.all": "适合你耳机的所有版本",
+diff --git a/src/i18n/parts/flash.en.ts b/src/i18n/parts/flash.en.ts
+index 2ebe17a..6fdd161 100644
+--- a/src/i18n/parts/flash.en.ts
++++ b/src/i18n/parts/flash.en.ts
+@@ -178,7 +178,7 @@ export const FLASH_EN = {
+     "The battery is too low ({lowest}%). Nothing was written. Charge the headset to at least {needed}% and start again.",
+   "flash.file.tooSmall": "This file is too small to be firmware for these earbuds.",
+   "flash.file.withdrawn":
+-    "This test build with iCloud Connect was withdrawn after reports of problems with the earbuds. Choose another version from the list.",
++    "This test build with the experimental cloud-account feature was withdrawn after reports of problems with the earbuds. Choose another version from the list.",
+   "flash.file.damaged":
+     "The firmware file is damaged or incomplete. Nothing was written. Download it again.",
+   "flash.file.wrongChip":
+diff --git a/src/i18n/parts/flash.zh.ts b/src/i18n/parts/flash.zh.ts
+index 63b68af..0c1fde8 100644
+--- a/src/i18n/parts/flash.zh.ts
++++ b/src/i18n/parts/flash.zh.ts
+@@ -116,7 +116,7 @@ export const FLASH_ZH: Record<keyof typeof FLASH_EN, string> = {
+   "flash.batteryLow.both": "电量太低（{lowest}%）。没有写入任何内容。请将两只耳机充电到至少 {needed}%，然后重新开始。",
+   "flash.batteryLow.headset": "电量太低（{lowest}%）。没有写入任何内容。请将头戴耳机充电到至少 {needed}%，然后重新开始。",
+   "flash.file.tooSmall": "此文件太小，不可能是这副耳机的固件。",
+-  "flash.file.withdrawn": "这个带 iCloud Connect 的测试版已撤回，因为有用户反馈耳机出现问题。请从列表中选择其他版本。",
++  "flash.file.withdrawn": "这个带 the experimental cloud-account feature 的测试版已撤回，因为有用户反馈耳机出现问题。请从列表中选择其他版本。",
+   "flash.file.damaged": "固件文件已损坏或不完整。没有写入任何内容。请重新下载。",
+   "flash.file.wrongChip": "此固件适用于其他芯片的耳机。没有写入任何内容。请选择适合你型号的版本。",
+   "flash.file.tooBig.both": "此固件对这副耳机来说太大。没有安装任何内容。请选择适合你型号的版本。",
+diff --git a/src/i18n/ru.ts b/src/i18n/ru.ts
+index 0891323..0f21e0d 100644
+--- a/src/i18n/ru.ts
++++ b/src/i18n/ru.ts
+@@ -50,8 +50,8 @@ export const RU: Dictionary = {
+   "chipset.short.hl": "Huilian",
+   "chipset.short.hr": "HR",
+   "chipset.short.bt": "Bluetrum",
+-  "app.title": "AirReps Studio: прошивка, звук и управление для AirReps",
+-  "header.homeAria": "Главная страница AirReps Studio",
++  "app.title": "AirStudio Android",
++  "header.homeAria": "AirStudio home",
+   "header.connected": "Подключено",
+   "header.compatibleModels": "Поддерживаемые модели",
+   "header.language": "Язык",
+@@ -883,13 +883,13 @@ export const RU: Dictionary = {
+   "firmware.advisoryArcadeChimes":
+     "Эта версия вышла до исправления сигналов. Её сигналы звучат сразу, без короткой тишины в начале, и примерно на 7 dB громче заводских.",
+   "firmware.advisoryPatchedFallback":
+-    "Выберите эту версию, если с ULTRA возникают проблемы. Она только разблокирует окно на iPhone и исправляет имя. iCloud Connect в ней нет.",
++    "Выберите эту версию, если с ULTRA возникают проблемы. Она только разблокирует окно на iPhone и исправляет имя. the experimental cloud-account feature в ней нет.",
+   "firmware.advisoryChimesAndNameOnly":
+-    "Здесь новые звуковые сигналы и исправление имени по умолчанию, больше ничего. iCloud Connect в этой версии нет. «ULTRA» в её названии означает лишь, что это версия сообщества.",
++    "Здесь новые звуковые сигналы и исправление имени по умолчанию, больше ничего. the experimental cloud-account feature в этой версии нет. «ULTRA» в её названии означает лишь, что это версия сообщества.",
+   "firmware.advisoryChimesOnly":
+-    "Здесь новые звуковые сигналы, больше ничего. iCloud Connect в этой версии нет. «ULTRA» в её названии означает лишь, что это версия сообщества.",
++    "Здесь новые звуковые сигналы, больше ничего. the experimental cloud-account feature в этой версии нет. «ULTRA» в её названии означает лишь, что это версия сообщества.",
+   "firmware.advisoryNameFixOnly":
+-    "Здесь исправление имени по умолчанию, больше ничего. Ни iCloud Connect, ни новых звуковых сигналов в этой версии нет. «ULTRA» в её названии означает лишь, что это версия сообщества.",
++    "Здесь исправление имени по умолчанию, больше ничего. Ни the experimental cloud-account feature, ни новых звуковых сигналов в этой версии нет. «ULTRA» в её названии означает лишь, что это версия сообщества.",
+   "firmware.advisoryPreviousRelease":
+     "Более старая версия. Она оставлена, чтобы к ней можно было вернуться. Рекомендуемая версия новее. Установка любой из них сбрасывает имя и настройки наушников до значений по умолчанию. Сопряжение сохраняется.",
+   "firmware.advisoryTester":
+@@ -2133,20 +2133,20 @@ export const RU: Dictionary = {
+     "На ваших наушниках установлена версия {from}, а эта сделана на основе более старой {to}. Поэтому исправления из более новой версии могут пропасть.",
+   "fw.older.ack":
+     "Я понимаю, что на моих наушниках установлена версия {from}, что выбранная версия сделана на основе более старой {to} и что исправления из более новой версии могут пропасть.",
+-  "fw.benefit.icloud": "Сопряжение через iCloud, как у оригинальных AirPods",
++  "fw.benefit.icloud": "Experimental cloud-account pairing",
+   "fw.benefit.popup": "Окно на iPhone работает и сразу включено",
+-  "fw.benefit.chimesQuieter": "Звуковые сигналы тише и похожи на сигналы оригинальных AirPods",
+-  "fw.benefit.chimesRingOut": "Звуковые сигналы тише и звучат до конца, а не обрываются",
+-  "fw.benefit.chimesLonger": "Звуковые сигналы звучат до конца, а не обрываются",
+-  "fw.benefit.chimesAirPods": "Звуковые сигналы оригинальных AirPods",
+-  "fw.benefit.chimesAirPodsPro": "Звуковые сигналы AirPods Pro",
++  "fw.benefit.chimesQuieter": "Quieter alert sounds",
++  "fw.benefit.chimesRingOut": "Alert sounds that ring out instead of stopping short",
++  "fw.benefit.chimesLonger": "Longer alert sounds that ring out",
++  "fw.benefit.chimesAirPods": "New alert sounds",
++  "fw.benefit.chimesAirPodsPro": "New alert sounds",
+   "fw.benefit.chimesUnchanged": "Звуковые сигналы остаются прежними",
+   "fw.benefit.retroSounds": "Звуки из 8-битной аркадной игры",
+   "fw.benefit.volumeTicks": "Мягкий щелчок при каждом изменении громкости движением по ножке",
+   "fw.benefit.ticksSofter": "Более мягкие щелчки при изменении громкости движением по ножке",
+-  "fw.benefit.namePro": "Имя по умолчанию: AirPods Pro",
+-  "fw.benefit.nameAirPods": "Имя по умолчанию: AirPods",
+-  "fw.benefit.nameMax": "Имя по умолчанию: AirPods Max",
++  "fw.benefit.namePro": "Corrected default name",
++  "fw.benefit.nameAirPods": "Corrected default name",
++  "fw.benefit.nameMax": "Corrected default name",
+   "fw.benefit.tuningUnchanged": "Звук и шумоподавление остаются прежними",
+   "fw.benefit.calibrationKept": "Сохраняет заводскую калибровку ваших наушников",
+   "fw.benefit.appleModeRepair":
+@@ -2162,7 +2162,7 @@ export const RU: Dictionary = {
+     "После нажатия на воспроизведение звук должен появляться сразу, даже если играет другое устройство",
+   "fw.benefit.iosPairing": "Исправляет сопряжение и воспроизведение с iOS 27",
+   "fw.benefit.newerIphonesTest": "Должна позволить создать пару с iPhone на iOS 26 и 27",
+-  "fw.benefit.previousUltra": "Предыдущая ULTRA, если захотите к ней вернуться",
++  "fw.benefit.previousUltra": "Previous community build, if you want to go back",
+   "fw.benefit.makersOwn": "Собственная прошивка производителя без изменений",
+   "fw.row.all": "Все версии для ваших наушников",
+   "fw.row.allSub": "Рекомендуемая, более старые, от производителя и тестовые",
+@@ -2897,7 +2897,7 @@ export const RU: Dictionary = {
+   "flash.file.tooSmall":
+     "Этот файл слишком маленький: прошивкой для этих наушников он быть не может.",
+   "flash.file.withdrawn":
+-    "Эта тестовая версия с iCloud Connect отозвана: владельцы сообщали о проблемах с наушниками. Выберите другую версию из списка.",
++    "Эта тестовая версия с the experimental cloud-account feature отозвана: владельцы сообщали о проблемах с наушниками. Выберите другую версию из списка.",
+   "flash.file.damaged":
+     "Файл прошивки повреждён или неполный. Ничего не записано. Скачайте его ещё раз.",
+   "flash.file.wrongChip":
+diff --git a/src/i18n/vi.ts b/src/i18n/vi.ts
+index 749adc7..e9b09e1 100644
+--- a/src/i18n/vi.ts
++++ b/src/i18n/vi.ts
+@@ -50,8 +50,8 @@ export const VI: Dictionary = {
+   "chipset.short.hl": "Huilian",
+   "chipset.short.hr": "HR",
+   "chipset.short.bt": "Bluetrum",
+-  "app.title": "AirReps Studio: Firmware, âm thanh và điều khiển cho AirReps",
+-  "header.homeAria": "Trang chủ AirReps Studio",
++  "app.title": "AirStudio Android",
++  "header.homeAria": "AirStudio home",
+   "header.connected": "Đã kết nối",
+   "header.compatibleModels": "Mẫu tai nghe được hỗ trợ",
+   "header.language": "Ngôn ngữ",
+@@ -871,13 +871,13 @@ export const VI: Dictionary = {
+   "firmware.advisoryArcadeChimes":
+     "Phiên bản này có từ trước khi âm báo được sửa. Âm báo của nó không có khoảng lặng ngắn ở đầu và to hơn âm báo gốc khoảng 7 dB.",
+   "firmware.advisoryPatchedFallback":
+-    "Dùng phiên bản này nếu ULTRA gây ra vấn đề. Phiên bản này chỉ mở khóa popup và sửa tên. Không có iCloud Connect.",
++    "Dùng phiên bản này nếu ULTRA gây ra vấn đề. Phiên bản này chỉ mở khóa popup và sửa tên. Không có the experimental cloud-account feature.",
+   "firmware.advisoryChimesAndNameOnly":
+-    "Có âm báo mới và bản sửa tên mặc định, ngoài ra không có gì khác. Không có iCloud Connect. Chữ “ULTRA” trong phiên bản chỉ cho biết đây là phiên bản của cộng đồng.",
++    "Có âm báo mới và bản sửa tên mặc định, ngoài ra không có gì khác. Không có the experimental cloud-account feature. Chữ “ULTRA” trong phiên bản chỉ cho biết đây là phiên bản của cộng đồng.",
+   "firmware.advisoryChimesOnly":
+-    "Có âm báo mới, ngoài ra không có gì khác. Không có iCloud Connect. Chữ “ULTRA” trong phiên bản chỉ cho biết đây là phiên bản của cộng đồng.",
++    "Có âm báo mới, ngoài ra không có gì khác. Không có the experimental cloud-account feature. Chữ “ULTRA” trong phiên bản chỉ cho biết đây là phiên bản của cộng đồng.",
+   "firmware.advisoryNameFixOnly":
+-    "Có bản sửa tên mặc định, ngoài ra không có gì khác. Không có iCloud Connect, cũng không có âm báo mới. Chữ “ULTRA” trong phiên bản chỉ cho biết đây là phiên bản của cộng đồng.",
++    "Có bản sửa tên mặc định, ngoài ra không có gì khác. Không có the experimental cloud-account feature, cũng không có âm báo mới. Chữ “ULTRA” trong phiên bản chỉ cho biết đây là phiên bản của cộng đồng.",
+   "firmware.advisoryPreviousRelease":
+     "Phiên bản cũ hơn, được giữ lại để bạn có thể quay về. Phiên bản được khuyên dùng mới hơn. Dù bạn cài phiên bản nào trong hai phiên bản này, tên và cài đặt của tai nghe cũng trở về mặc định. Thông tin ghép đôi vẫn được giữ.",
+   "firmware.advisoryTester":
+@@ -2090,20 +2090,20 @@ export const VI: Dictionary = {
+     "Tai nghe của bạn đang chạy phiên bản {from}. Phiên bản này dựa trên phiên bản {to} cũ hơn, nên các bản sửa lỗi trong phiên bản mới hơn có thể bị mất.",
+   "fw.older.ack":
+     "Tôi hiểu rằng tai nghe của tôi đang chạy phiên bản {from}, còn phiên bản tôi đã chọn dựa trên phiên bản {to} cũ hơn, nên các bản sửa lỗi trong phiên bản mới hơn có thể bị mất.",
+-  "fw.benefit.icloud": "Ghép đôi qua iCloud như AirPods chính hãng",
++  "fw.benefit.icloud": "Experimental cloud-account pairing",
+   "fw.benefit.popup": "Popup trên iPhone hoạt động và được bật sẵn",
+-  "fw.benefit.chimesQuieter": "Âm báo nhỏ hơn, nghe giống âm báo của AirPods chính hãng",
+-  "fw.benefit.chimesRingOut": "Âm báo nhỏ hơn và ngân trọn vẹn, không bị cắt ngang",
+-  "fw.benefit.chimesLonger": "Âm báo ngân trọn vẹn, không bị cắt ngang",
+-  "fw.benefit.chimesAirPods": "Âm báo của AirPods chính hãng",
+-  "fw.benefit.chimesAirPodsPro": "Âm báo của AirPods Pro",
++  "fw.benefit.chimesQuieter": "Quieter alert sounds",
++  "fw.benefit.chimesRingOut": "Alert sounds that ring out instead of stopping short",
++  "fw.benefit.chimesLonger": "Longer alert sounds that ring out",
++  "fw.benefit.chimesAirPods": "New alert sounds",
++  "fw.benefit.chimesAirPodsPro": "New alert sounds",
+   "fw.benefit.chimesUnchanged": "Âm báo giữ nguyên như hiện tại",
+   "fw.benefit.retroSounds": "Âm thanh 8-bit như game arcade",
+   "fw.benefit.volumeTicks": "Tiếng tách nhẹ mỗi lần vuốt chỉnh âm lượng",
+   "fw.benefit.ticksSofter": "Tiếng tách nhẹ hơn khi vuốt chỉnh âm lượng",
+-  "fw.benefit.namePro": "Tên mặc định là AirPods Pro",
+-  "fw.benefit.nameAirPods": "Tên mặc định là AirPods",
+-  "fw.benefit.nameMax": "Tên mặc định là AirPods Max",
++  "fw.benefit.namePro": "Corrected default name",
++  "fw.benefit.nameAirPods": "Corrected default name",
++  "fw.benefit.nameMax": "Corrected default name",
+   "fw.benefit.tuningUnchanged": "Âm thanh và khử tiếng ồn giữ nguyên như hiện tại",
+   "fw.benefit.calibrationKept": "Giữ bản hiệu chỉnh từ nhà máy của tai nghe",
+   "fw.benefit.appleModeRepair":
+@@ -2120,7 +2120,7 @@ export const VI: Dictionary = {
+     "Dự kiến khi bạn nhấn phát, âm thanh sẽ có ngay, kể cả khi thiết bị khác đang phát",
+   "fw.benefit.iosPairing": "Sửa lỗi ghép đôi và phát âm thanh trên iOS 27",
+   "fw.benefit.newerIphonesTest": "Dự kiến iPhone chạy iOS 26 và 27 sẽ ghép đôi được",
+-  "fw.benefit.previousUltra": "Phiên bản ULTRA trước đó, nếu bạn muốn quay về",
++  "fw.benefit.previousUltra": "Previous community build, if you want to go back",
+   "fw.benefit.makersOwn": "Firmware của chính nhà sản xuất, chưa qua chỉnh sửa",
+   "fw.row.all": "Tất cả phiên bản cho tai nghe này",
+   "fw.row.allSub": "Phiên bản khuyên dùng, cũ hơn, của nhà sản xuất và bản thử nghiệm",
+@@ -2842,7 +2842,7 @@ export const VI: Dictionary = {
+     "Pin quá yếu ({lowest}%). Chưa ghi gì vào tai nghe. Sạc tai nghe chụp tai đến ít nhất {needed}% rồi bắt đầu lại.",
+   "flash.file.tooSmall": "Tệp này quá nhỏ, không thể là firmware dành cho tai nghe này.",
+   "flash.file.withdrawn":
+-    "Bản thử nghiệm có iCloud Connect này đã được rút lại sau khi có báo cáo về sự cố với tai nghe. Chọn phiên bản khác trong danh sách.",
++    "Bản thử nghiệm có the experimental cloud-account feature này đã được rút lại sau khi có báo cáo về sự cố với tai nghe. Chọn phiên bản khác trong danh sách.",
+   "flash.file.damaged":
+     "Tệp firmware bị hỏng hoặc không đầy đủ. Chưa ghi gì vào tai nghe. Hãy tải tệp này về một lần nữa.",
+   "flash.file.wrongChip":
+diff --git a/src/i18n/zh.ts b/src/i18n/zh.ts
+index c6d8759..567727f 100644
+--- a/src/i18n/zh.ts
++++ b/src/i18n/zh.ts
+@@ -67,10 +67,10 @@ export const ZH: Record<MessageKey, string> = {
+   "chipset.short.hl": "慧联",
+   "chipset.short.hr": "洛达 HR",
+   "chipset.short.bt": "中科蓝讯",
+-  "app.title": "AirReps Studio：AirReps 耳机的固件、声音和控制",
++  "app.title": "AirStudio Android",
+ 
+   // Header & navigation
+-  "header.homeAria": "AirReps Studio 首页",
++  "header.homeAria": "AirStudio home",
+   "header.connected": "已连接",
+   "header.compatibleModels": "支持的型号",
+   "header.language": "语言",
+@@ -787,12 +787,12 @@ export const ZH: Record<MessageKey, string> = {
+     "尚未在真实设备上确认。另一个含有同一 iCloud 部分的版本，也就是 AirPods Max V3 (H25) 的版本，已暂停提供，等待验证。安装它之后，有一副头戴耳机的按钮、主动降噪和佩戴检测停止工作。后来一份社区报告找到了原因：每次更新 Max 都会重置入盒状态。把头戴耳机放进智能耳机套即可解决。在用 H25 按这一步重新测试之前，H25 的版本仍不提供。",
+   "firmware.advisoryEmulationOnly": "只在电脑上的模拟环境中测试过。尚未在真实耳机上确认。",
+   "firmware.advisoryArcadeChimes": "此版本早于提示音修复。它的提示音开头没有短暂的静音，音量比出厂提示音高约 7 dB。",
+-  "firmware.advisoryPatchedFallback": "ULTRA 出现问题时，请使用此版本。它只解锁弹窗并修复名称，不包含 iCloud Connect。",
++  "firmware.advisoryPatchedFallback": "ULTRA 出现问题时，请使用此版本。它只解锁弹窗并修复名称，不包含 the experimental cloud-account feature。",
+   "firmware.advisoryChimesAndNameOnly":
+-    "只包含新的提示音和默认名称修复，没有其他改动。它不包含 iCloud Connect。版本号里的“ULTRA”只表示这是社区版本。",
+-  "firmware.advisoryChimesOnly": "只包含新的提示音，没有其他改动。它不包含 iCloud Connect。版本号里的“ULTRA”只表示这是社区版本。",
++    "只包含新的提示音和默认名称修复，没有其他改动。它不包含 the experimental cloud-account feature。版本号里的“ULTRA”只表示这是社区版本。",
++  "firmware.advisoryChimesOnly": "只包含新的提示音，没有其他改动。它不包含 the experimental cloud-account feature。版本号里的“ULTRA”只表示这是社区版本。",
+   "firmware.advisoryNameFixOnly":
+-    "只包含默认名称修复，没有其他改动。它不包含 iCloud Connect，也不包含新的提示音。版本号里的“ULTRA”只表示这是社区版本。",
++    "只包含默认名称修复，没有其他改动。它不包含 the experimental cloud-account feature，也不包含新的提示音。版本号里的“ULTRA”只表示这是社区版本。",
+   "firmware.advisoryPreviousRelease":
+     "较早的版本，保留它是为了让你可以退回。推荐版本比它新。安装其中任何一个，都会把耳机的名称和设置恢复为默认值。配对信息会保留。",
+   "firmware.advisoryTester": "实验版：还没有人在真实耳机上运行过此版本，只在电脑上检查过。欢迎帮忙测试。",
+diff --git a/src/lib/buildNotes.ts b/src/lib/buildNotes.ts
+index f0b4d5a..1ba3e5a 100644
+--- a/src/lib/buildNotes.ts
++++ b/src/lib/buildNotes.ts
+@@ -14,35 +14,35 @@ export interface BuildNotes {
+ const BUILD_NOTES: Record<string, BuildNotes> = {
+   "s62-62.15-icloud-beta": {
+     notes:
+-      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz AirPods chimes and \"AirPods\" default name fix on AirPods 4 V2 TB (S62 / AB1563E). Host & static verified; flash at your own discretion or use the zero-code-edit Chimes Pack below.",
++      "Experimental Beta: adds an experimental cloud-account feature (Xtensa LX6 cloud pairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz alert sounds and corrected default name fix on AirPods 4 V2 TB (S62 / AB1563E). Host & static verified; flash at your own discretion or use the zero-code-edit sound pack below.",
+     features: [
+-      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
++      "Experimental cloud-account feature (Xtensa cloud pairing Beta)",
+       "AirPods 4 V2 TB (S62 / AB1563E) dual L+R",
+       "Dual-bud AWS-MCE key sync",
+-      "10 padded 48 kHz AirPods chimes",
++      "10 padded 48 kHz alert sounds",
+       "Default name fixed (AirPods)",
+     ],
+   },
+   "s65-65.6-icloud-beta": {
+     notes:
+-      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz AirPods chimes and \"AirPods\" default name fix on AirPods 4 V2 TB (S65 / AB1562E). Host & static verified; flash at your own discretion or use the zero-code-edit Chimes Pack below.",
++      "Experimental Beta: adds an experimental cloud-account feature (Xtensa LX6 cloud pairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz alert sounds and corrected default name fix on AirPods 4 V2 TB (S65 / AB1562E). Host & static verified; flash at your own discretion or use the zero-code-edit sound pack below.",
+     features: [
+-      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
++      "Experimental cloud-account feature (Xtensa cloud pairing Beta)",
+       "AirPods 4 V2 TB (S65 / AB1562E) dual L+R",
+       "Dual-bud AWS-MCE key sync",
+-      "10 padded 48 kHz AirPods chimes",
++      "10 padded 48 kHz alert sounds",
+       "Default name fixed (AirPods)",
+     ],
+   },
+   "s705-705.59-ultra": {
+     notes:
+-      "ULTRA v1.7.0 for Pro 2 V5.3 TB (S705): full feature parity with Pro 3 V7 TB ULTRA v1.7.0. Quieter chimes with natural-decay Connect, Disconnect and Transparency tails (no cutoffs), AirPods-style volume swipe ticks, stem swipes that no longer jump to about 75 % on an iPhone connected through iCloud, a working Forget This Device, pairing that can start on a Mac, and several smaller fixes. Stock Pro 2 V5.3 TB DSP and ANC calibration remain bit-identical to official 705.59. Flashing resets the earbuds' name and settings to defaults; pairing stays. v1.5.0 stays in the catalog if you want to go back.",
++      "ULTRA v1.7.0 for Pro 2 V5.3 TB (S705): full feature parity with Pro 3 V7 TB ULTRA v1.7.0. Quieter alert sounds with natural-decay Connect, Disconnect and Transparency tails (no cutoffs), original-style volume swipe ticks, stem swipes that no longer jump to about 75 % on an iPhone connected through cloud-account, a working Forget This Device, pairing that can start on a Mac, and several smaller fixes. Stock Pro 2 V5.3 TB DSP and ANC calibration remain bit-identical to official 705.59. Flashing resets the earbuds' name and settings to defaults; pairing stays. v1.5.0 stays in the catalog if you want to go back.",
+     features: [
+-      "Apple iCloud Connect (MagicPairing)",
++      "Experimental cloud-account feature (cloud pairing)",
+       "Pro 2 V5.3 TB (S705) native",
+-      "Quieter chimes & uncut tails",
+-      "AirPods-style volume swipe ticks",
+-      "Stem swipe volume fix for iCloud-connected iPhones",
++      "Quieter alert sounds & uncut tails",
++      "original-style volume swipe ticks",
++      "Stem swipe volume fix for cloud-account-connected iPhones",
+       "Forget This Device works",
+       "Pairing can start on a Mac",
+       "Popup defaults ON",
+@@ -51,16 +51,16 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       {
+         title: "Sound",
+         items: [
+-          "Connect, Disconnect and Transparency chimes now ring out naturally instead of being cut short.",
+-          "Quieter chimes that sound like the real AirPods ones: connect, disconnect, noise control, low battery, volume clicks, Find My and the other prompts (~9 dB quieter on average than v1.5.0).",
+-          "Volume swipe ticks that sound like real AirPods: swiping up and down now plays the same soft tick, with a slightly higher tick when the volume is already at max and a slightly lower one at min.",
++          "Connect, Disconnect and Transparency alert sounds now ring out naturally instead of being cut short.",
++          "Quieter alert sounds that sound like the the originals ones: connect, disconnect, noise control, low battery, volume clicks, locate and the other prompts (~9 dB quieter on average than v1.5.0).",
++          "Volume swipe ticks that sound like the originals: swiping up and down now plays the same soft tick, with a slightly higher tick when the volume is already at max and a slightly lower one at min.",
+           "Stock Pro 2 V5.3 TB DSP and ANC calibration remain 100% bit-identical to official 705.59.",
+         ],
+       },
+       {
+         title: "Volume",
+         items: [
+-          "Stem swipes no longer jump to about 75 % on an iPhone that is connected through iCloud (paired on another of your Apple devices). A swipe now steps from the phone's current volume. The earbuds remember one such Apple device at a time, and the first swipe right after the earbuds restart can still jump until you change the volume on the phone.",
++          "Stem swipes no longer jump to about 75 % on an iPhone that is connected through cloud-account (paired on another of your Apple devices). A swipe now steps from the phone's current volume. The earbuds remember one such Apple device at a time, and the first swipe right after the earbuds restart can still jump until you change the volume on the phone.",
+           "Intel Macs: when you connect the earbuds from the Mac's Bluetooth menu, the volume slider should now change the volume instead of acting like an on/off switch. If the earbuds reconnect on their own, connect them again from the Mac. Not confirmed: nobody has tested this on a real Intel Mac yet, and part of the problem may be on the Mac's side. Apple TV is not covered.",
+           "Volume on Apple Silicon Macs, Android, Windows and normally paired iPhones works as before.",
+         ],
+@@ -69,11 +69,11 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+         title: "Pairing & Identity",
+         items: [
+           "Forget This Device now gives the earbuds a fresh identity, so you can set them up again cleanly. Do it with both earbuds out of the case.",
+-          "iCloud pairing that starts on a Mac now completes when the Mac sends the pairing data in separate steps.",
++          "cloud-account pairing that starts on a Mac now completes when the Mac sends the pairing data in separate steps.",
+           "After you re-pair with the case button, the earbuds use the new pairing key instead of an old cached one.",
+           "Earbuds whose iPhone About page showed \"unknown\" for model and serial can now report them, on units that still have both stored and have Apple mode on (the iPhone identity check under Device shows both). Not confirmed: this has not been tested on an affected pair yet.",
+           "Live Translation works on a Pro 2 V5.3 TB once Apple mode is on, confirmed by an owner. If your iPhone shows \"unknown\", open Device and run the iPhone identity check: it can switch Apple mode on without flashing.",
+-          "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, standard HFP/SCO mic transport preserved for Live Translation), popup unlocked and defaults ON, and default name fixed to \"AirPods Pro\".",
++          "Stock AACP capability packet kept intact (0x24 & 0x25 enabled, standard HFP/SCO mic transport preserved for Live Translation), popup unlocked and defaults ON, and default name corrected.",
+         ],
+       },
+       {
+@@ -87,7 +87,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+         title: "Install",
+         items: [
+           "Installs on both buds in one go with SHA-256 checks on each bud, then commits and reboots into V310.1.705.59.ULTRA.v1.7.0.",
+-          "Flashing resets the earbuds' name and settings to defaults. Pairing and iCloud keys stay. Rename the earbuds afterwards if you want.",
++          "Flashing resets the earbuds' name and settings to defaults. Pairing and cloud-account keys stay. Rename the earbuds afterwards if you want.",
+           "You can go back to v1.5.0 from this catalog at any time; the same name and settings reset applies.",
+           "Targets S705 (AirPods Pro 2 V5.3 TB) only — Studio blocks flashing onto Pro 3 V7 TB (S865) and vice versa.",
+         ],
+@@ -108,7 +108,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+         items: [
+           "Press play on a device that waits: when a PC or Mac had taken over the sound and you pressed play on the iPhone again, the iPhone could stay silent until about 10 seconds after the other device had stopped. The official firmware does the same. Now the iPhone should get the sound at once, and the other device pauses.",
+           "Old music stays quiet: when the iPhone had paused the music of a Mac and the Mac then made a longer sound of its own, the Mac went on with its old music and kept the sound. The official firmware does this too. Now the iPhone should get the sound back. What it costs: the Mac's old music doesn't start again by itself later either, so press play there.",
+-          "The firmware's own full reset also clears the iCloud pairing now. Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
++          "The firmware's own full reset also clears the cloud-account pairing now. Holding the button on the case does not start that reset, so it leaves the cloud-account pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
+           "One measurement for the log is gone: the earbuds no longer report how they sit in the ear.",
+         ],
+       },
+@@ -171,7 +171,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       {
+         title: "What is new",
+         items: [
+-          "Apple TV: with Test 4 the volume went back to about 85 % whenever the sound stopped and started again, for example in a game, and swipes only moved between 80 and 95 %. The earbuds had no stored volume for an Apple TV that pairs through iCloud, so they took a fixed one each time. Now they remember the last one. While they don't know it yet, also after a night in the case, an Apple TV starts at about half.",
++          "Apple TV: with Test 4 the volume went back to about 85 % whenever the sound stopped and started again, for example in a game, and swipes only moved between 80 and 95 %. The earbuds had no stored volume for an Apple TV that pairs through cloud-account, so they took a fixed one each time. Now they remember the last one. While they don't know it yet, also after a night in the case, an Apple TV starts at about half.",
+           "For the log only: when a fourth device connects, the earbuds report which one they disconnect for it. That helps us when something keeps dropping out.",
+           "From Test 4: on the iPhone, Messages, Voice Memos and Notes record from the first second, in call quality. On a Mac, forget the earbuds in the Bluetooth settings and pair them again: after that, Voice Memos and Notes record too. Messages on a Mac still doesn't. The same on the iPhone if dictation on the keyboard writes nothing: forget the earbuds there and pair them again.",
+           "From Test 1: Apple mode switches itself on once if that is why the iPhone shows no model or serial number, an iPhone and a Mac can connect at the same moment, and Conversation Awareness stays in step between Studio and the iPhone.",
+@@ -386,7 +386,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+         title: "What is new",
+         items: [
+           "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+-          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
++          "Two Apple devices at once: when an iPhone and a Mac on the same cloud-account account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+           "From v1.7 Test 1: Conversation Awareness stays in step between Studio and the iPhone. If the earbud controls are already open in the iPhone's Control Center, close and reopen them to see a change made in Studio.",
+         ],
+       },
+@@ -452,27 +452,27 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+   },
+   "s705-705.59-ultra-v150": {
+     notes:
+-      "The previous ULTRA release for Pro 2 V5.3 TB (S705), kept so you can go back from v1.7.0. Built from official 705.59 with Apple iCloud Connect (MagicPairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS key sync, and BLE RPA rotation), stock Pro 2 ANC/acoustic drivers untouched, 14 padded 48 kHz AirPods Pro chimes, directional up/down volume clicks, \"AirPods Pro\" default name, and popup default ON. Flashing resets the earbuds' name and settings to defaults; pairing stays.",
++      "The previous ULTRA release for Pro 2 V5.3 TB (S705), kept so you can go back from v1.7.0. Built from official 705.59 with Experimental cloud-account feature (cloud pairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS key sync, and BLE RPA rotation), stock Pro 2 ANC/acoustic drivers untouched, 14 padded 48 kHz alert sounds, directional up/down volume clicks, corrected default name, and popup default ON. Flashing resets the earbuds' name and settings to defaults; pairing stays.",
+     features: [
+-      "Apple iCloud Connect (MagicPairing)",
++      "Experimental cloud-account feature (cloud pairing)",
+       "Pro 2 V5.3 TB (S705) native",
+-      "Padded zero-cutoff 48 kHz chimes",
++      "Padded zero-cutoff alert sounds",
+       "Directional up/down volume clicks",
+       "Default name fixed (AirPods Pro)",
+       "Popup defaults ON",
+     ],
+     releaseNotes: [
+       {
+-        title: "Apple iCloud Connect (MagicPairing)",
++        title: "Experimental cloud-account feature (cloud pairing)",
+         items: [
+-          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, and dynamic BR/EDR Link Key injection — pair once on iPhone and your Mac/iPad syncs via iCloud Keychain for seamless switching.",
+-          "Per-unit random MagicAccIRK & MagicAccEncKey generated locally via hardware TRNG, synced Left ↔ Right over AWS-MCE (so role handovers keep iCloud keys in sync), with BLE privacy-address (RPA) rotation.",
++          "Native Apple cloud pairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, and dynamic BR/EDR Link Key injection — pair once on iPhone and your Mac/iPad syncs via cloud-account Keychain for seamless switching.",
++          "Per-unit random account identity key & account encryption key generated locally via hardware TRNG, synced Left ↔ Right over AWS-MCE (so role handovers keep cloud-account keys in sync), with BLE privacy-address (RPA) rotation.",
+         ],
+       },
+       {
+         title: "Sound",
+         items: [
+-          "14 chimes upgraded to 48 kHz AirPods Pro tones (connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error, Find My), with Airoha-safe leading DAC pre-roll, trailing DSP EOF padding, and smooth fade-outs so chimes never cut off early. The build lowers the non-slider chimes by 1.5 dB as one of its steps; that is not a measured difference from stock, and the finished chimes play at close to stock level (some slightly louder, some quieter).",
++          "14 alert sounds upgraded to 48 kHz alert tones (connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error, locate), with Airoha-safe leading DAC pre-roll, trailing DSP EOF padding, and smooth fade-outs so alert sounds never cut off early. The build lowers the non-slider alert sounds by 1.5 dB as one of its steps; that is not a measured difference from stock, and the finished alert sounds play at close to stock level (some slightly louder, some quieter).",
+           "Directional stem volume clicks: +1 semitone when swiping up, -1 semitone when swiping down, with distinct max and min clicks.",
+           "Stock Pro 2 V5.3 TB DSP and ANC calibration remain 100% bit-identical to official 705.59.",
+         ],
+@@ -505,12 +505,12 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+   },
+   "s865-865.10-ultra": {
+     notes:
+-      `ULTRA v1.7.0 for Pro 3 V7 TB: quieter chimes and volume swipe ticks that sound like the real ones, stem swipes that no longer jump to about 75 % on an iPhone connected through iCloud, a working Forget This Device, pairing that can start on a Mac, and several smaller fixes. iCloud Connect, the popup and audio are the same as v1.5.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. v1.5.0 stays in the catalog if you want to go back. An earlier internal test build reported the same version, so Studio identifies this one by its header SHA-256 (${S865_ULTRA_V170_BUILD.headerSha256.slice(0, 8)}…).`,
++      `ULTRA v1.7.0 for Pro 3 V7 TB: quieter alert sounds and volume swipe ticks that sound like the real ones, stem swipes that no longer jump to about 75 % on an iPhone connected through cloud-account, a working Forget This Device, pairing that can start on a Mac, and several smaller fixes. experimental cloud-account feature, the popup and audio are the same as v1.5.0. Flashing resets the earbuds' name and settings to defaults; pairing stays. v1.5.0 stays in the catalog if you want to go back. An earlier internal test build reported the same version, so Studio identifies this one by its header SHA-256 (${S865_ULTRA_V170_BUILD.headerSha256.slice(0, 8)}…).`,
+     features: [
+-      "Apple iCloud Connect (MagicPairing)",
+-      "Quieter chimes",
+-      "AirPods-style volume swipe ticks",
+-      "Stem swipe volume fix for iCloud-connected iPhones",
++      "Experimental cloud-account feature (cloud pairing)",
++      "Quieter alert sounds",
++      "original-style volume swipe ticks",
++      "Stem swipe volume fix for cloud-account-connected iPhones",
+       "Forget This Device works",
+       "Pairing can start on a Mac",
+       "Popup restored & defaults ON",
+@@ -520,16 +520,16 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       {
+         title: "Sound",
+         items: [
+-          "Volume swipe ticks that sound like real AirPods: swiping up and down now plays the same soft tick, with a slightly higher tick when the volume is already at max and a slightly lower one at min.",
+-          "Quieter chimes that sound like the real AirPods ones: connect, disconnect, noise control, low battery, volume clicks, Find My and the other prompts. On average the eight main chimes measure about 9 dB quieter than in v1.5.0. Tested on real earbuds.",
+-          "Connect, Disconnect and Transparency chimes now ring out naturally instead of being cut short.",
++          "Volume swipe ticks that sound like the originals: swiping up and down now plays the same soft tick, with a slightly higher tick when the volume is already at max and a slightly lower one at min.",
++          "Quieter alert sounds that sound like the the originals ones: connect, disconnect, noise control, low battery, volume clicks, locate and the other prompts. On average the eight main alert sounds measure about 9 dB quieter than in v1.5.0. Tested on real earbuds.",
++          "Connect, Disconnect and Transparency alert sounds now ring out naturally instead of being cut short.",
+           "The audio path (DSP) is identical to v1.5.0 and stock 865.10.",
+         ],
+       },
+       {
+         title: "Volume",
+         items: [
+-          "Stem swipes no longer jump to about 75 % on an iPhone that is connected through iCloud (paired on another of your Apple devices). A swipe now steps from the phone's current volume. The earbuds remember one such Apple device at a time, and the first swipe right after the earbuds restart can still jump until you change the volume on the phone.",
++          "Stem swipes no longer jump to about 75 % on an iPhone that is connected through cloud-account (paired on another of your Apple devices). A swipe now steps from the phone's current volume. The earbuds remember one such Apple device at a time, and the first swipe right after the earbuds restart can still jump until you change the volume on the phone.",
+           "Intel Macs: when you connect the earbuds from the Mac's Bluetooth menu, the volume slider should now change the volume instead of acting like an on/off switch. If the earbuds reconnect on their own, connect them again from the Mac. Not confirmed: nobody has tested this on a real Intel Mac yet, and part of the problem may be on the Mac's side. If you have an Intel Mac, please report how it behaves. Apple TV is not covered.",
+           "Volume on Apple Silicon Macs, Android, Windows and normally paired iPhones works as before. With an iPhone and a Mac connected at the same time, the Mac behaves as it already does next to a normally paired iPhone.",
+         ],
+@@ -538,10 +538,10 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+         title: "Pairing & Identity",
+         items: [
+           "Forget This Device now gives the earbuds a fresh identity, so you can set them up again cleanly. Do it with both earbuds out of the case.",
+-          "iCloud pairing that starts on a Mac now completes when the Mac sends the pairing data in separate steps.",
++          "cloud-account pairing that starts on a Mac now completes when the Mac sends the pairing data in separate steps.",
+           "After you re-pair with the case button, the earbuds use the new pairing key instead of an old cached one.",
+           "Earbuds whose iPhone About page showed \"unknown\" for model and serial can now report them, on units that still have both stored and have Apple mode on (the iPhone identity check under Device shows both). Not confirmed: this has not been tested on an affected pair yet.",
+-          "iCloud Connect, the popup and the \"AirPods Pro\" default name are the same as v1.5.0. About still shows the model and serial on units that showed them before.",
++          "experimental cloud-account feature, the popup and the corrected default name are the same as v1.5.0. About still shows the model and serial on units that showed them before.",
+         ],
+       },
+       {
+@@ -555,7 +555,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+         title: "Install",
+         items: [
+           "Installs on both buds in one go with SHA-256 checks on each bud, then commits and reboots into V310.1.865.10.ULTRA.v1.7.0.",
+-          "Flashing resets the earbuds' name and settings to defaults. Pairing and iCloud keys stay. Rename the earbuds afterwards if you want.",
++          "Flashing resets the earbuds' name and settings to defaults. Pairing and cloud-account keys stay. Rename the earbuds afterwards if you want.",
+           "You can go back to v1.5.0 from this catalog at any time; the same name and settings reset applies.",
+           "Targets S865 (AirPods Pro 3 V7 TB) only. Flashing onto another model is blocked.",
+         ],
+@@ -591,9 +591,9 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+           "Recording: on the iPhone, Voice Memos and Messages should record from the first second, in call quality. On a Mac, Voice Memos and Notes should too, once you have forgotten the earbuds there and paired them again. If dictation on the iPhone's keyboard writes nothing, forget the earbuds on the iPhone and pair them again too. All of this works on real Pro 2 V5.3 TB earbuds, which have the same code. Messages on a Mac still doesn't record.",
+           "Conversation Awareness: when you switch it in Studio, the earbuds tell the iPhone, and the other way round. If the earbud controls are already open in the iPhone's Control Center, close and reopen them to see a change made in Studio.",
+           "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+-          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
++          "Two Apple devices at once: when an iPhone and a Mac on the same cloud-account account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+           "The iPhone gets head movement 25 times a second instead of 10, but only while it asks for it. On two pairs of Pro 2 V5.3 TB this did not make nodding reliable.",
+-          "The firmware's own full reset also clears the iCloud pairing now. Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
++          "The firmware's own full reset also clears the cloud-account pairing now. Holding the button on the case does not start that reset, so it leaves the cloud-account pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
+         ],
+       },
+       {
+@@ -661,8 +661,8 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+           "From Test 3: the iPhone gets head movement 25 times a second instead of 10, but only while it asks for it. On two pairs of Pro 2 V5.3 TB this did not make nodding reliable.",
+           "From Test 2, Conversation Awareness: when you switch it in Studio, the earbuds tell the iPhone, and when you switch it on the iPhone, they tell Studio. The same change works on a real Pro 2 V5.3 TB. If the earbud controls are already open in the iPhone's Control Center, close and reopen them to see a change made in Studio.",
+           "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+-          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+-          "The firmware's own full reset also clears the iCloud pairing now. Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
++          "Two Apple devices at once: when an iPhone and a Mac on the same cloud-account account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
++          "The firmware's own full reset also clears the cloud-account pairing now. Holding the button on the case does not start that reset, so it leaves the cloud-account pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
+         ],
+       },
+       {
+@@ -767,8 +767,8 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+           "From Test 3: the iPhone gets head movement 25 times a second instead of 10, but only while it asks for it. On two pairs of Pro 2 V5.3 TB this did not make nodding reliable.",
+           "From Test 2, Conversation Awareness: when you switch it in Studio, the earbuds tell the iPhone, and when you switch it on the iPhone, they tell Studio. The same change works on a real Pro 2 V5.3 TB. If the earbud controls are already open in the iPhone's Control Center, close and reopen them to see a change made in Studio.",
+           "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+-          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+-          "The firmware's own full reset also clears the iCloud pairing now. Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
++          "Two Apple devices at once: when an iPhone and a Mac on the same cloud-account account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
++          "The firmware's own full reset also clears the cloud-account pairing now. Holding the button on the case does not start that reset, so it leaves the cloud-account pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
+         ],
+       },
+       {
+@@ -811,8 +811,8 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+           "New in Test 3, nodding: the iPhone recognises a nod from the head movement the earbuds send. They now send it 25 times a second instead of 10, but only while the iPhone asks for it.",
+           "From Test 2, Conversation Awareness: when you switch it in Studio, the earbuds tell the iPhone, and when you switch it on the iPhone, they tell Studio. The same change works on a real Pro 2 V5.3 TB. If the earbud controls are already open in the iPhone's Control Center, close and reopen them to see a change made in Studio.",
+           "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+-          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+-          "The firmware's own full reset also clears the iCloud pairing now. Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
++          "Two Apple devices at once: when an iPhone and a Mac on the same cloud-account account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
++          "The firmware's own full reset also clears the cloud-account pairing now. Holding the button on the case does not start that reset, so it leaves the cloud-account pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
+         ],
+       },
+       {
+@@ -851,8 +851,8 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+         items: [
+           "New in Test 2, Conversation Awareness: when you switch it in Studio, the earbuds tell the iPhone, and when you switch it on the iPhone, they tell Studio. The same change works on a real Pro 2 V5.3 TB. If the earbud controls are already open in the iPhone's Control Center, close and reopen them to see a change made in Studio.",
+           "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+-          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+-          "The firmware's own full reset also clears the iCloud pairing now. Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
++          "Two Apple devices at once: when an iPhone and a Mac on the same cloud-account account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
++          "The firmware's own full reset also clears the cloud-account pairing now. Holding the button on the case does not start that reset, so it leaves the cloud-account pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
+         ],
+       },
+       {
+@@ -886,8 +886,8 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+         title: "What is new",
+         items: [
+           "Model and serial number on the iPhone: some earbuds have Apple mode switched off although their serial numbers are all stored. They now switch it on once, by themselves. If anything is missing or damaged nothing is changed, and if you switch Apple mode off later it stays off.",
+-          "Two Apple devices at once: when an iPhone and a Mac on the same iCloud account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
+-          "The firmware's own full reset also clears the iCloud pairing now. Holding the button on the case does not start that reset, so it leaves the iCloud pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
++          "Two Apple devices at once: when an iPhone and a Mac on the same cloud-account account reach for the earbuds at the same moment, both can finish connecting. In v1.7.0 the second one pushed out the first.",
++          "The firmware's own full reset also clears the cloud-account pairing now. Holding the button on the case does not start that reset, so it leaves the cloud-account pairing alone, as before. To clear it, tap Forget This Device on the iPhone while the earbuds are connected and out of the case.",
+         ],
+       },
+       {
+@@ -903,29 +903,29 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+   },
+   "s865-865.10-ultra-v150": {
+     notes:
+-      "The previous ULTRA release, kept so you can go back from v1.7.0. Official 865.10 with Apple iCloud Connect (MagicPairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS sync, and BLE RPA rotation), Live Translation verified working, popup restored (default ON), 14 padded zero-cutoff 48 kHz AirPods Pro chimes, directional up/down volume clicks, and the \"cc ultimate\" default name fixed to \"AirPods Pro\". Flashing resets the earbuds' name and settings to defaults; pairing stays.",
++      "The previous ULTRA release, kept so you can go back from v1.7.0. Official 865.10 with Experimental cloud-account feature (cloud pairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS sync, and BLE RPA rotation), Live Translation verified working, popup restored (default ON), 14 padded zero-cutoff 48 kHz alert sounds, directional up/down volume clicks, and the \"cc ultimate\" default name corrected. Flashing resets the earbuds' name and settings to defaults; pairing stays.",
+     features: [
+       "Previous ULTRA release",
+-      "Apple iCloud Connect (MagicPairing)",
++      "Experimental cloud-account feature (cloud pairing)",
+       "Live Translation verified",
+-      "Padded zero-cutoff 48 kHz chimes",
++      "Padded zero-cutoff alert sounds",
+       "Directional up/down volume clicks",
+       "Popup restored & defaults ON",
+       "Default name fixed (AirPods Pro)",
+     ],
+     releaseNotes: [
+       {
+-        title: "Apple iCloud Connect (MagicPairing)",
++        title: "Experimental cloud-account feature (cloud pairing)",
+         items: [
+-          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, and dynamic BR/EDR Link Key injection — pair once on iPhone and your Mac/iPad syncs via iCloud Keychain for smooth automatic switching.",
+-          "Per-unit random MagicAccIRK & MagicAccEncKey generated locally via hardware TRNG, synced Left ↔ Right over AWS-MCE (so role handovers keep iCloud keys in sync), with BLE privacy-address (RPA) rotation.",
++          "Native Apple cloud pairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, and dynamic BR/EDR Link Key injection — pair once on iPhone and your Mac/iPad syncs via cloud-account Keychain for smooth automatic switching.",
++          "Per-unit random account identity key & account encryption key generated locally via hardware TRNG, synced Left ↔ Right over AWS-MCE (so role handovers keep cloud-account keys in sync), with BLE privacy-address (RPA) rotation.",
+         ],
+       },
+       {
+         title: "Sound",
+         items: [
+-          "New chime set that sounds like real AirPods Pro: connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error and Find My.",
+-          "Every chime re-encoded at 48 kHz / 64–80 kbps (stock is 32 kbps), with Airoha-safe leading DAC pre-roll, trailing DSP EOF padding, and smooth fade-outs so chimes never cut off early. The build lowers the non-slider chimes by 1.5 dB as one of its steps; that is not a measured difference from stock, and the finished chimes play at close to stock level (some slightly louder, some quieter).",
++          "New chime set that sounds like the originals Pro: connect, disconnect, ANC on/off, Adaptive, Transparency, low battery, mic mute, error and locate.",
++          "Every chime re-encoded at 48 kHz / 64–80 kbps (stock is 32 kbps), with Airoha-safe leading DAC pre-roll, trailing DSP EOF padding, and smooth fade-outs so alert sounds never cut off early. The build lowers the non-slider alert sounds by 1.5 dB as one of its steps; that is not a measured difference from stock, and the finished alert sounds play at close to stock level (some slightly louder, some quieter).",
+           "Idle noise is whatever official 865.10 gives you: the DSP image is bit-identical to stock 865.10 and this build does not touch the idle path.",
+           "Directional stem volume clicks: +1 semitone going up, -1 semitone going down, with distinct max and min clicks.",
+         ],
+@@ -942,7 +942,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+         title: "Install",
+         items: [
+           "Installs on both buds in one go (~8.5 min) with dual-bud SHA-256 verification and automatic commit & reboot.",
+-          "Flashing resets the earbuds' name and settings to defaults. Pairing and iCloud keys stay.",
++          "Flashing resets the earbuds' name and settings to defaults. Pairing and cloud-account keys stay.",
+           "Targets S865 (AirPods Pro 3 V7 TB) only — cross-model flashing onto S705 is blocked.",
+         ],
+       },
+@@ -950,17 +950,17 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+   },
+   "s865-865.10-patched": {
+     notes:
+-      "Minimal patch on top of official 865.10, without the iCloud Connect pairing module that ULTRA adds: unlocks the iOS popup unconditionally (0xFC04 gate bypassed + default ON), fixes the \"cc ultimate\" default name to \"AirPods Pro\", tags NVDM 0xFC06 as V310.1.865.10.PATCH, and keeps stock chimes untouched.",
++      "Minimal patch on top of official 865.10, without the experimental cloud-account feature pairing module that ULTRA adds: unlocks the iOS popup unconditionally (0xFC04 gate bypassed + default ON), fixes the \"cc ultimate\" default name corrected, tags NVDM 0xFC06 as V310.1.865.10.PATCH, and keeps stock alert sounds untouched.",
+     features: [
+       "Unconditional popup unlock",
+       "Default name fixed (AirPods Pro)",
+-      "Stock ROFS chimes",
++      "Stock ROFS alert sounds",
+       "No pairing module",
+     ],
+   },
+   "s865-865.10-arcade": {
+     notes:
+-      "Fun 8-bit retro arcade sound pack (coin connect, power-up ANC, retro disconnect) with unconditional popup unlock, default name fixed to \"AirPods Pro\", and NVDM 0xFC06 tagged as V310.1.865.10.ARCADE.",
++      "Fun 8-bit retro arcade sound pack (coin connect, power-up ANC, retro disconnect) with unconditional popup unlock, default name corrected, and NVDM 0xFC06 tagged as V310.1.865.10.ARCADE.",
+     features: [
+       "Unconditional popup unlock",
+       "Default name fixed (AirPods Pro)",
+@@ -979,11 +979,11 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+   },
+   "s605-605.27-ultra": {
+     notes:
+-      "Built natively from official AirPods 4 V3 TB (S605) 605.27: adds real Apple iCloud Connect (MagicPairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS sync, and BLE RPA rotation), unlocks iOS popup (default ON), upgrades 14 chimes to padded zero-cutoff 48 kHz AirPods tones, adds directional up/down volume clicks, fixes the default Bluetooth name to \"AirPods\", and keeps stock S605 DSP/ANC 100% bit-identical.",
++      "Built natively from official AirPods 4 V3 TB (S605) 605.27: adds an experimental cloud-account feature (cloud pairing CID 0x0030 with AES-SIV key ratcheting, L/R bud AWS sync, and BLE RPA rotation), unlocks iOS popup (default ON), upgrades 14 alert sounds to padded zero-cutoff 48 kHz AirPods tones, adds directional up/down volume clicks, fixes the default Bluetooth name, and keeps stock S605 DSP/ANC 100% bit-identical.",
+     features: [
+-      "Apple iCloud Connect (MagicPairing)",
++      "Experimental cloud-account feature (cloud pairing)",
+       "AirPods 4 V3 TB (S605) native",
+-      "Padded zero-cutoff 48 kHz chimes",
++      "Padded zero-cutoff alert sounds",
+       "Directional up/down volume clicks",
+       "Popup unlocked & defaults ON",
+       "Default name fixed (AirPods)",
+@@ -991,29 +991,29 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+     ],
+     releaseNotes: [
+       {
+-        title: "Apple iCloud Connect (MagicPairing)",
++        title: "Experimental cloud-account feature (cloud pairing)",
+         items: [
+-          "Native Apple MagicPairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, dynamic BR/EDR Link Key injection, L/R AWS-MCE sync, and BLE RPA rotation — pair once on iPhone and your Mac/iPad syncs via iCloud Keychain.",
++          "Native Apple cloud pairing over L2CAP Fixed Channel CID 0x0030 with RFC 5297 AES-SIV, key ratcheting, dynamic BR/EDR Link Key injection, L/R AWS-MCE sync, and BLE RPA rotation — pair once on iPhone and your Mac/iPad syncs via cloud-account Keychain.",
+         ],
+       },
+       {
+         title: "Sound & Identity",
+         items: [
+-          "14 chimes upgraded to 48 kHz AirPods tones with padded zero-cutoff tails. The build lowers the non-slider chimes by 1.5 dB as one of its steps; that is not a measured difference from stock.",
++          "14 alert sounds upgraded to 48 kHz AirPods tones with padded zero-cutoff tails. The build lowers the non-slider alert sounds by 1.5 dB as one of its steps; that is not a measured difference from stock.",
+           "Directional stem volume clicks: +1 semitone going up, -1 semitone going down, with distinct max and min clicks.",
+           "Default Bluetooth name fixed from \"cc ultimate\" to \"AirPods\" across rodata and NVDM, with popup unlocked & default ON and NVDM 0xFC06 tagged V310.1.605.27.ULTRA.v1.5.0.",
+         ],
+       },
+     ],
+   },
+-  "s605-605.27-chimes-tester": {
++  "s605-605.27-alert sounds-tester": {
+     notes:
+-      "Test build of ULTRA v1.5.0 above, with the sounds of ULTRA v1.7.0: quieter chimes, and Connect, Disconnect and Transparency ring out instead of stopping short. Only the sound partition differs, iCloud Connect and the popup are the same. ULTRA v1.5.0 itself is not confirmed on real AirPods 4 V3 TB yet either. The earbuds keep reporting v1.5.0 after this update. To go back, flash ULTRA v1.5.0 or the official firmware.",
++      "Test build of ULTRA v1.5.0 above, with the sounds of ULTRA v1.7.0: quieter alert sounds, and Connect, Disconnect and Transparency ring out instead of stopping short. Only the sound partition differs, experimental cloud-account feature and the popup are the same. ULTRA v1.5.0 itself is not confirmed on the originals 4 V3 TB yet either. The earbuds keep reporting v1.5.0 after this update. To go back, flash ULTRA v1.5.0 or the official firmware.",
+     features: [
+       "AirPods 4 V3 TB (S605) native",
+-      "Quieter chimes with a natural ending",
++      "Quieter alert sounds with a natural ending",
+       "Zero code changes against ULTRA v1.5.0",
+-      "Includes iCloud Connect and the popup",
++      "Includes experimental cloud-account feature and the popup",
+     ],
+   },
+   "s605-605.27-official": {
+@@ -1025,34 +1025,34 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       "SHA-256 verified",
+     ],
+   },
+-  "h25-25.13-ultra-chimes": {
++  "h25-25.13-ultra-alert sounds": {
+     notes:
+-      "Chime & Identity Pack for AirPods Max V3 TB Metal (H25, dual AB1562AE): upgrades 10 YFY chimes to padded 48 kHz AirPods tones and fixes the default Bluetooth name from \"cc ultra max\" to \"AirPods Max\" with zero executable code edits.",
++      "Chime & Identity Pack for AirPods Max V3 TB Metal (H25, dual AB1562AE): upgrades 10 YFY alert sounds to padded 48 kHz AirPods tones and fixes the default Bluetooth name from \"cc ultra max\" to \"AirPods Max\" with zero executable code edits.",
+     features: [
+       "AirPods Max V3 Metal (H25) dual L+R",
+-      "10 padded 48 kHz AirPods chimes",
++      "10 padded 48 kHz alert sounds",
+       "Default name fixed (AirPods Max)",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "h230-230.5-icloud-beta": {
+     notes:
+-      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, NVKEY 0xFC20 persistence, and BLE RPA rotation) plus \"AirPods Max\" default name fix on AirPods Max V3P USB-C (H230, single-unit AB1561M). Pair with the standalone ROFS Chimes Pack below for upgraded chimes.",
++      "Experimental Beta: adds an experimental cloud-account feature (Xtensa LX6 cloud pairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, NVKEY 0xFC20 persistence, and BLE RPA rotation) plus corrected default name fix on AirPods Max V3P USB-C (H230, single-unit AB1561M). Pair with the standalone ROFS sound pack below for upgraded alert sounds.",
+     features: [
+-      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
++      "Experimental cloud-account feature (Xtensa cloud pairing Beta)",
+       "AirPods Max V3P (H230) single-unit OS",
+       "Default name fixed (AirPods Max)",
+     ],
+   },
+-  "h230-230.5-ultra-chimes-fs": {
++  "h230-230.5-ultra-alert sounds-fs": {
+     notes:
+-      "Standalone ROFS chime pack for AirPods Max V3P USB-C (H230, single-unit AB1561M): upgrades 9 chimes (including gentle Digital Crown click) to padded 16 kHz 64 kbps AirPods tones without touching the headset OS.",
++      "Standalone ROFS chime pack for AirPods Max V3P USB-C (H230, single-unit AB1561M): upgrades 9 alert sounds (including gentle Digital Crown click) to padded 16 kHz 64 kbps AirPods tones without touching the headset OS.",
+     features: [
+       "AirPods Max V3P (H230) ROFS only",
+-      "9 padded 64 kbps AirPods chimes",
++      "9 padded 64 kbps alert sounds",
+       "OS & calibration untouched",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "h230-230.5-ultra-name": {
+@@ -1062,35 +1062,35 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       "AirPods Max V3P (H230) OS FOTA",
+       "Default name fixed (AirPods Max)",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "h20-20.126-icloud-beta": {
+     notes:
+-      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, and BLE RPA rotation) plus \"AirPods Max\" default name fix on AirPods Max V2 (H20 .126 branch). Pair with the standalone ROFS Chimes Pack below for upgraded chimes.",
++      "Experimental Beta: adds an experimental cloud-account feature (Xtensa LX6 cloud pairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, and BLE RPA rotation) plus corrected default name fix on AirPods Max V2 (H20 .126 branch). Pair with the standalone ROFS sound pack below for upgraded alert sounds.",
+     features: [
+-      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
++      "Experimental cloud-account feature (Xtensa cloud pairing Beta)",
+       "AirPods Max V2 (H20 .126 branch)",
+       "Default name fixed (AirPods Max)",
+     ],
+   },
+   "h20-20.125-icloud-beta": {
+     notes:
+-      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, and BLE RPA rotation) plus \"AirPods Max\" default name fix on AirPods Max V2 (H20 .125 branch). Pair with the standalone ROFS Chimes Pack below for upgraded chimes.",
++      "Experimental Beta: adds an experimental cloud-account feature (Xtensa LX6 cloud pairing CID 0x0030, RFC 5297 AES-SIV, dynamic BR/EDR Link Key injection, and BLE RPA rotation) plus corrected default name fix on AirPods Max V2 (H20 .125 branch). Pair with the standalone ROFS sound pack below for upgraded alert sounds.",
+     features: [
+-      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
++      "Experimental cloud-account feature (Xtensa cloud pairing Beta)",
+       "AirPods Max V2 (H20 .125 branch)",
+       "Default name fixed (AirPods Max)",
+     ],
+   },
+-  "h20-20.126-ultra-chimes-fs": {
++  "h20-20.126-ultra-alert sounds-fs": {
+     notes:
+-      "Standalone ROFS chime pack for AirPods Max V2 Lightning (H20, works on both .125 & .126 branches): upgrades 9 chimes to padded 16 kHz 64 kbps AirPods tones without touching the headset OS.",
++      "Standalone ROFS chime pack for AirPods Max V2 Lightning (H20, works on both .125 & .126 branches): upgrades 9 alert sounds to padded 16 kHz 64 kbps AirPods tones without touching the headset OS.",
+     features: [
+       "AirPods Max V2 (H20 .125/.126) ROFS only",
+-      "9 padded 64 kbps AirPods chimes",
++      "9 padded 64 kbps alert sounds",
+       "OS & calibration untouched",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "h20-20.126-ultra-name": {
+@@ -1100,7 +1100,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       "AirPods Max V2 (H20 .126 branch)",
+       "Default name fixed (AirPods Max)",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "h20-20.125-ultra-name": {
+@@ -1110,7 +1110,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       "AirPods Max V2 (H20 .125 branch)",
+       "Default name fixed (AirPods Max)",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "h20-20.126-ios27-tester": {
+@@ -1121,7 +1121,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       "Accepts newer iPhones (iOS 26/27)",
+       "Two code bytes changed",
+       "Default name fixed (AirPods Max)",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "h20-20.125-ios27-tester": {
+@@ -1132,7 +1132,7 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       "Accepts newer iPhones (iOS 26/27)",
+       "Two code bytes changed",
+       "Default name fixed (AirPods Max)",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "h22-22.131-ios27-tester": {
+@@ -1143,150 +1143,150 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       "Accepts newer iPhones (iOS 26/27)",
+       "Two code bytes changed",
+       "Flash layout checked before writing",
+-      "Stock sounds and name, no iCloud Connect",
++      "Stock sounds and name, no experimental cloud-account feature",
+     ],
+   },
+-  "s505-505.190-ultra-chimes": {
++  "s505-505.190-ultra-alert sounds": {
+     notes:
+-      "Chime & Identity Pack built from official latest Pro 2 V5.2 TB (S505) 505.190: upgrades 10 chimes to padded 48 kHz AirPods Pro tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods Pro\" with zero executable code edits.",
++      "Chime & Identity Pack built from official latest Pro 2 V5.2 TB (S505) 505.190: upgrades 10 alert sounds to padded 48 kHz alert tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods Pro\" with zero executable code edits.",
+     features: [
+       "Pro 2 V5.2 TB (S505) dual L+R",
+-      "10 padded 48 kHz AirPods Pro chimes",
++      "10 padded 48 kHz alert sounds",
+       "Default name fixed (AirPods Pro)",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+-  "s505-505.190-chimes-tester": {
++  "s505-505.190-alert sounds-tester": {
+     notes:
+-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
++      "Test build of the Alert sounds + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+     features: [
+       "Pro 2 V5.2 TB (S505) dual L+R",
+-      "Three chimes with a natural ending",
++      "Three alert sounds with a natural ending",
+       "Softer swipe ticks",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "s505-505.190-icloud-tester": {
+     notes:
+-      "Test build with Apple iCloud Connect, ten 48 kHz chimes and the \"AirPods Pro\" name. It was withdrawn in v1.10.1 and is back to find more testers. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls. To go back, flash the Chimes + Name pack above or the official firmware.",
++      "Test build with Experimental cloud-account feature, ten alert sounds and the \"AirPods Pro\" name. It was withdrawn in v1.10.1 and is back to find more testers. If the buds glitch after the update: forget them on every device, put both in the case with the lid open, hold the button until the light turns amber and then white, and pair again. If the iPhone popup stays away, turn on iOS Connect Popup under Controls. To go back, flash the Alert sounds + Name pack above or the official firmware.",
+     features: [
+       "Pro 2 V5.2 TB (S505) dual L+R",
+-      "Apple iCloud Connect (beta)",
+-      "10 padded 48 kHz AirPods Pro chimes",
++      "Experimental cloud-account feature (beta)",
++      "10 padded 48 kHz alert sounds",
+       "Default name fixed (AirPods Pro)",
+     ],
+   },
+-  "s62-62.15-ultra-chimes-long": {
++  "s62-62.15-ultra-alert sounds-long": {
+     notes:
+-      "Chime & Identity Pack with longer chimes for AirPods 4 V2 TB (S62, AB1563E), confirmed on two real pairs. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from the pack below and nothing else. Owners tested these exact files, so the file itself still says TST1.",
++      "Chime & Identity Pack with longer alert sounds for AirPods 4 V2 TB (S62, AB1563E), confirmed on two real pairs. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from the pack below and nothing else. Owners tested these exact files, so the file itself still says TST1.",
+     features: [
+       "AirPods 4 V2 TB (S62 / AB1563E) dual L+R",
+-      "10 padded 48 kHz AirPods chimes, three with a natural ending",
++      "10 padded 48 kHz alert sounds, three with a natural ending",
+       "Softer swipe ticks",
+       "Default name fixed (AirPods)",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+-  "s62-62.15-ultra-chimes": {
++  "s62-62.15-ultra-alert sounds": {
+     notes:
+-      "Chime & Identity Pack for AirPods 4 V2 TB (S62, AB1563E): upgrades 10 chimes to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc pro\" to \"AirPods\" with zero executable code edits. The pack above is newer: its chimes ring out and its ticks are softer.",
++      "Chime & Identity Pack for AirPods 4 V2 TB (S62, AB1563E): upgrades 10 alert sounds to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc pro\" to \"AirPods\" with zero executable code edits. The pack above is newer: its alert sounds ring out and its ticks are softer.",
+     features: [
+       "AirPods 4 V2 TB (S62 / AB1563E) dual L+R",
+-      "10 padded 48 kHz AirPods chimes",
++      "10 padded 48 kHz alert sounds",
+       "Default name fixed (AirPods)",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+-  "s65-65.6-ultra-chimes": {
++  "s65-65.6-ultra-alert sounds": {
+     notes:
+-      "Chime & Identity Pack for AirPods 4 V2 TB (S65, AB1562E): upgrades 10 chimes to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods\" with zero executable code edits.",
++      "Chime & Identity Pack for AirPods 4 V2 TB (S65, AB1562E): upgrades 10 alert sounds to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods\" with zero executable code edits.",
+     features: [
+       "AirPods 4 V2 TB (S65 / AB1562E) dual L+R",
+-      "10 padded 48 kHz AirPods chimes",
++      "10 padded 48 kHz alert sounds",
+       "Default name fixed (AirPods)",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+-  "s65-65.6-chimes-tester": {
++  "s65-65.6-alert sounds-tester": {
+     notes:
+-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
++      "Test build of the Alert sounds + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+     features: [
+       "AirPods 4 V2 TB (S65) dual L+R",
+-      "Three chimes with a natural ending",
++      "Three alert sounds with a natural ending",
+       "Softer swipe ticks",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "s45-45.153-icloud-beta": {
+     notes:
+-      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz AirPods chimes and \"AirPods\" default name fix on AirPods 3 V1E TB (S45). Host & static verified; flash at your own discretion or use the zero-code-edit Chimes Pack below.",
++      "Experimental Beta: adds an experimental cloud-account feature (Xtensa LX6 cloud pairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz alert sounds and corrected default name fix on AirPods 3 V1E TB (S45). Host & static verified; flash at your own discretion or use the zero-code-edit sound pack below.",
+     features: [
+-      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
++      "Experimental cloud-account feature (Xtensa cloud pairing Beta)",
+       "AirPods 3 V1E TB (S45) dual L+R",
+       "Dual-bud AWS-MCE key sync",
+-      "10 padded 48 kHz AirPods chimes",
++      "10 padded 48 kHz alert sounds",
+       "Default name fixed (AirPods)",
+     ],
+   },
+-  "s45-45.153-ultra-chimes": {
++  "s45-45.153-ultra-alert sounds": {
+     notes:
+-      "Chime & Identity Pack for AirPods 3 V1E TB (S45, AB1562E): upgrades 10 chimes to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods\" with zero executable code edits.",
++      "Chime & Identity Pack for AirPods 3 V1E TB (S45, AB1562E): upgrades 10 alert sounds to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods\" with zero executable code edits.",
+     features: [
+       "AirPods 3 V1E TB (S45) dual L+R",
+-      "10 padded 48 kHz AirPods chimes",
++      "10 padded 48 kHz alert sounds",
+       "Default name fixed (AirPods)",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+-  "s45-45.153-chimes-tester": {
++  "s45-45.153-alert sounds-tester": {
+     notes:
+-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
++      "Test build of the Alert sounds + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+     features: [
+       "AirPods 3 V1E TB (S45) dual L+R",
+-      "Three chimes with a natural ending",
++      "Three alert sounds with a natural ending",
+       "Softer swipe ticks",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "s235-235.138-icloud-beta": {
+     notes:
+-      "Experimental Beta: adds real Apple iCloud Connect (Xtensa LX6 MagicPairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz AirPods chimes and \"AirPods\" default name fix on Classic AirPods 2 V3E TB (S235). Host & static verified; flash at your own discretion or use the zero-code-edit Chimes Pack below.",
++      "Experimental Beta: adds an experimental cloud-account feature (Xtensa LX6 cloud pairing CID 0x0030, Flash L2CAP InfoReq/InfoRsp wrapper, RFC 5297 AES-SIV, dual-bud AWS-MCE key sync, and BLE RPA rotation) plus 10 padded 48 kHz alert sounds and corrected default name fix on Classic AirPods 2 V3E TB (S235). Host & static verified; flash at your own discretion or use the zero-code-edit sound pack below.",
+     features: [
+-      "Apple iCloud Connect (Xtensa MagicPairing Beta)",
++      "Experimental cloud-account feature (Xtensa cloud pairing Beta)",
+       "Classic AirPods 2 V3E TB (S235) dual L+R",
+       "Dual-bud AWS-MCE key sync",
+-      "10 padded 48 kHz AirPods chimes",
++      "10 padded 48 kHz alert sounds",
+       "Default name fixed (AirPods)",
+     ],
+   },
+-  "s235-235.138-ultra-chimes": {
++  "s235-235.138-ultra-alert sounds": {
+     notes:
+-      "Chime & Identity Pack for Classic AirPods 2 V3E TB (S235, AB1562E): upgrades 10 chimes to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods\" with zero executable code edits.",
++      "Chime & Identity Pack for Classic AirPods 2 V3E TB (S235, AB1562E): upgrades 10 alert sounds to padded 48 kHz AirPods tones and fixes default Bluetooth name from \"cc ultra\" to \"AirPods\" with zero executable code edits.",
+     features: [
+       "Classic AirPods 2 V3E TB (S235) dual L+R",
+-      "10 padded 48 kHz AirPods chimes",
++      "10 padded 48 kHz alert sounds",
+       "Default name fixed (AirPods)",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+-  "s235-235.138-chimes-tester": {
++  "s235-235.138-alert sounds-tester": {
+     notes:
+-      "Test build of the Chimes + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
++      "Test build of the Alert sounds + Name pack above. Connect, Disconnect and Transparency ring out instead of stopping short, and the swipe ticks are softer. Six sound files differ from that pack and nothing else. To go back, flash that pack or the official firmware.",
+     features: [
+       "AirPods 2 V3E TB (S235) dual L+R",
+-      "Three chimes with a natural ending",
++      "Three alert sounds with a natural ending",
+       "Softer swipe ticks",
+       "Zero executable code changes",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "hr-m03-eq2-v012-ios27": {
+@@ -1339,19 +1339,19 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       },
+     ],
+   },
+-  "huilian-h2sultra-ultra-chimes": {
++  "huilian-h2sultra-ultra-alert sounds": {
+     notes:
+-      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun H2S Ultra (2312191611, 6B34 / A3048, 2 MB SL6801). Replaces TONE chimes with padded 48 kHz AirPods Pro tones and mono 16-bit volume clicks while keeping FIRM, OTAP (0x1D2000), and PSMP (0x1FC000) strictly untouched. Preserves live EQ2P calibration automatically.",
++      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun H2S Ultra (2312191611, 6B34 / A3048, 2 MB SL6801). Replaces TONE alert sounds with padded 48 kHz alert tones and mono 16-bit volume clicks while keeping FIRM, OTAP (0x1D2000), and PSMP (0x1FC000) strictly untouched. Preserves live EQ2P calibration automatically.",
+     features: [
+       "48 kHz AirPods Pro Chime Pack",
+       "Zero executable code edits (FIRM untouched)",
+       "Exact lock: H2S Ultra · SL6801 · 2 MB",
+       "Auto-preserves live EQ2P calibration",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+     releaseNotes: [
+       {
+-        title: "Chimes & Safety",
++        title: "Alert sounds & Safety",
+         items: [
+           "Replaces connect, disconnect, ANC on/off, Transparency, Adaptive, low battery, and stem slide clicks inside the Huilian TONE partition.",
+           "FIRM, SENC, OTAP (0x1D2000), and PSMP (0x1FC000) remain bit-identical to official StarFun H2S Ultra 2312191611. Studio enforces live C0 83 OTAP/PSMP lock, product_mode lock, SL6801 chip lock, and >=50% battery before flashing.",
+@@ -1368,15 +1368,15 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       "One-click stock revert",
+     ],
+   },
+-  "huilian-h2spro-ultra-chimes": {
++  "huilian-h2spro-ultra-alert sounds": {
+     notes:
+-      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun H2SPro (2311131723, 6B32 / A2698, 2 MB SL6801). Upgrades TONE chimes while keeping FIRM, SENC, SEN2, OTAP (0x1D2000), and PSMP (0x1FC000) strictly untouched.",
++      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun H2SPro (2311131723, 6B32 / A2698, 2 MB SL6801). Upgrades TONE alert sounds while keeping FIRM, SENC, SEN2, OTAP (0x1D2000), and PSMP (0x1FC000) strictly untouched.",
+     features: [
+       "48 kHz AirPods Pro Chime Pack",
+       "Zero executable code edits (FIRM untouched)",
+       "Exact lock: H2SPro · SL6801 · 2 MB",
+       "Auto-preserves live EQ2P calibration",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "huilian-h2spro-stock": {
+@@ -1388,15 +1388,15 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       "One-click stock revert",
+     ],
+   },
+-  "huilian-a10-ultra-chimes": {
++  "huilian-a10-ultra-alert sounds": {
+     notes:
+-      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun A10 (2311090955, 1 MB SL6801). Upgrades TONE chimes and recomputes clean container CRCs while keeping FIRM, OTAP (0x0D2000), and PSMP (0x0FC000) strictly untouched.",
++      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun A10 (2311090955, 1 MB SL6801). Upgrades TONE alert sounds and recomputes clean container CRCs while keeping FIRM, OTAP (0x0D2000), and PSMP (0x0FC000) strictly untouched.",
+     features: [
+       "48 kHz AirPods Pro Chime Pack",
+       "Zero executable code edits (FIRM untouched)",
+       "Exact lock: A10 · SL6801 · 1 MB",
+       "Auto-preserves live EQ2P calibration",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "huilian-a10-stock": {
+@@ -1408,15 +1408,15 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       "One-click stock revert",
+     ],
+   },
+-  "huilian-a8-ultra-chimes": {
++  "huilian-a8-ultra-alert sounds": {
+     notes:
+-      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun A8 (2307011406, 1 MB SL6801). Upgrades TONE chimes while keeping FIRM, OTAP (0x0D2000), and PSMP (0x0FC000) strictly untouched.",
++      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun A8 (2307011406, 1 MB SL6801). Upgrades TONE alert sounds while keeping FIRM, OTAP (0x0D2000), and PSMP (0x0FC000) strictly untouched.",
+     features: [
+       "48 kHz AirPods Pro Chime Pack",
+       "Zero executable code edits (FIRM untouched)",
+       "Exact lock: A8 · SL6801 · 1 MB",
+       "Auto-preserves live EQ2P calibration",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "huilian-a8-stock": {
+@@ -1428,15 +1428,15 @@ const BUILD_NOTES: Record<string, BuildNotes> = {
+       "One-click stock revert",
+     ],
+   },
+-  "huilian-a6pro-ultra-chimes": {
++  "huilian-a6pro-ultra-alert sounds": {
+     notes:
+-      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun A6 Pro (2307011406, 1 MB SL6801). Upgrades TONE chimes while keeping FIRM, OTAP (0x0D2000), and PSMP (0x0FC000) strictly untouched.",
++      "Zero-code-edit 48 kHz AirPods Pro Chime Pack built on official StarFun A6 Pro (2307011406, 1 MB SL6801). Upgrades TONE alert sounds while keeping FIRM, OTAP (0x0D2000), and PSMP (0x0FC000) strictly untouched.",
+     features: [
+       "48 kHz AirPods Pro Chime Pack",
+       "Zero executable code edits (FIRM untouched)",
+       "Exact lock: A6 Pro · SL6801 · 1 MB",
+       "Auto-preserves live EQ2P calibration",
+-      "Does not include iCloud Connect",
++      "Does not include experimental cloud-account feature",
+     ],
+   },
+   "huilian-a6pro-stock": {
