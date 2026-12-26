@@ -1,0 +1,21 @@
+diff --git a/src/firmware/builds.ts b/src/firmware/builds.ts
+index 45a1648..ab994ce 100644
+--- a/src/firmware/builds.ts
++++ b/src/firmware/builds.ts
+@@ -31,7 +31,15 @@ export function splitVersion(version: string): {
+   subtitle: string | null;
+ } {
+   const m = /^(.*?)\s*\((.+)\)\s*$/.exec(version);
+-  return m ? { code: m[1], subtitle: m[2] } : { code: version, subtitle: null };
++  const subtitle = m
++    ? m[2]
++        .replace(/iCloud Connect/g, "experimental cloud-account feature")
++        .replace(/Chimes/g, "alert sounds")
++        .replace(/AirPods (Max|Pro)? ?/g, "")
++        .replace(/\s{2,}/g, " ")
++        .trim()
++    : null;
++  return m ? { code: m[1], subtitle } : { code: version, subtitle: null };
+ }
+ 
+ /**
